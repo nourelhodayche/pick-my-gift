@@ -6,6 +6,7 @@ import Link from 'next/link'
 import Sidebar from '@/components/layout/Sidebar'
 import api from '@/lib/api'
 
+
 const EVENT_TYPES = [
   'Wedding',
   'Birthday',
@@ -34,15 +35,15 @@ const steps = [
       </svg>
     )
   },
-  {
-    label: 'Preview List',
-    icon: (
-      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
-      </svg>
-    )
-  },
+//   {
+//     label: 'Preview List',
+//     icon: (
+//       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+//         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+//         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+//       </svg>
+//     )
+//   },
   {
     label: 'Invitations',
     icon: (
@@ -111,22 +112,32 @@ export default function CreateEventPage() {
       <div className="w-[220px] min-h-screen bg-white border-r border-[#EEF1F6] flex flex-col flex-shrink-0">
 
         {/* Logo */}
-        <div className="flex items-center gap-3 px-5 pt-6 pb-5 border-b border-[#EEF1F6]">
-          <div className="w-9 h-9 bg-[#2563FF] rounded-xl flex items-center justify-center flex-shrink-0 shadow-[0_4px_10px_rgba(37,99,255,0.25)]">
-            <svg className="w-[18px] h-[18px] text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v13m0-13V6a4 4 0 00-4-4H6a4 4 0 00-4 4v2h4m8 0V6a4 4 0 014-4h2a4 4 0 014 4v2h-4M3 10h18"/>
-            </svg>
-          </div>
-          <div>
-            <p className="text-[#111827] font-bold text-[15px] leading-tight tracking-tight">PickMyGift</p>
-            <p className="text-[#98A2B3] text-[10px] font-semibold tracking-[0.12em] uppercase">Event Management</p>
-          </div>
-        </div>
+        <div className="px-5 pt-6 pb-5 border-b border-[#EEF1F6]">
+  <Link href="/dashboard" className="flex items-center gap-3 group">
+    <div className="w-10 h-10 rounded-xl bg-[#EEF3FF] flex items-center justify-center flex-shrink-0 overflow-hidden">
+      <img
+        src="/gift-removebg.png"
+        alt="PickMyGift-logo"
+        width={32}
+        height={32}
+        style={{ objectFit: 'contain' }}
+      />
+    </div>
+    <div className="flex flex-col">
+      <span className="text-[20px] font-bold text-[#111827] tracking-tight leading-none">
+        PickMyGift
+      </span>
+      {/* <span className="text-[11px] text-[#98A2B3] font-medium mt-1">
+        Smart Event Platform
+      </span> */}
+    </div>
+  </Link>
+</div>
 
         {/* Step info */}
         <div className="px-5 py-5 border-b border-[#EEF1F6]">
           <p className="text-[#2563FF] font-bold text-[15px] leading-tight mb-0.5">Create Event</p>
-          <p className="text-[#98A2B3] text-[12px] font-medium">Step 1 of 4</p>
+          <p className="text-[#98A2B3] text-[12px] font-medium">Step 1 of 3</p>
         </div>
 
         {/* Steps nav */}
@@ -162,9 +173,8 @@ export default function CreateEventPage() {
               <h1 className="text-[28px] font-bold text-[#111827] tracking-tight leading-tight">
                 Event Details
               </h1>
-              <div className="h-1 w-32 bg-[#2563FF] rounded-full mt-2" />
             </div>
-            <span className="text-[#2563FF] text-sm font-semibold">Step 1 of 4</span>
+            <span className="text-[#2563FF] text-sm font-semibold">Step 1 of 3</span>
           </div>
 
           {error && (
@@ -346,13 +356,13 @@ export default function CreateEventPage() {
 
         {/* Footer */}
         <div className="border-t border-[#EEF1F6] bg-white px-12 py-4 flex items-center justify-between">
-          <span className="text-[#2563FF] text-xs font-semibold">Gift Registry Coordination</span>
+          <span className="text-[#2563FF] text-xs font-semibold">PickMyGift Coordination</span>
           <div className="flex items-center gap-6">
             {['Privacy Policy', 'Terms of Service', 'Help Center'].map(item => (
               <span key={item} className="text-[#98A2B3] text-xs hover:text-gray-600 cursor-pointer transition-colors">{item}</span>
             ))}
           </div>
-          <span className="text-[#98A2B3] text-xs">© 2024 Gift Registry Coordination</span>
+          <span className="text-[#98A2B3] text-xs">© 2026 PickMyGift Coordination</span>
         </div>
       </div>
     </div>

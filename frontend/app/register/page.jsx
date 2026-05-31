@@ -90,7 +90,7 @@ const handleSubmit = async (e) => {
               <div className="space-y-4">
                 {[
                   { title: 'Real-time Guest Analytics', desc: 'Track RSVPs and gift reservations instantly.' },
-                  { title: 'Smart Gift Registry', desc: 'Avoid duplicate gifts with automated claiming.' }
+                  { title: 'Smart PickMyGift', desc: 'Avoid duplicate gifts with automated claiming.' }
                 ].map((f) => (
                   <div key={f.title} className="flex items-start gap-3">
                     <div className="w-5 h-5 rounded-full border-2 border-blue-500 flex items-center justify-center mt-0.5 flex-shrink-0 bg-blue-50">
@@ -271,7 +271,7 @@ const handleSubmit = async (e) => {
 
         {/* Footer */}
         <div className="flex items-center justify-between mt-6 px-2">
-          <p className="text-xs text-gray-400">© 2024 PickMyGift. All rights reserved.</p>
+          <p className="text-xs text-gray-400">© 2026 PickMyGift. All rights reserved.</p>
           <div className="flex gap-5">
             {['Help Center', 'Security', 'Gift Ethics'].map((item) => (
               <span key={item} className="text-xs text-gray-400 hover:text-gray-600 cursor-pointer transition-colors">{item}</span>

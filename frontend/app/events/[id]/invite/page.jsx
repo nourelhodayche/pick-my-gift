@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { useParams, useRouter } from 'next/navigation'
 import api from '@/lib/api'
+import Link from 'next/link'
 
 const steps = [
   { label: 'Event Details', icon: (
@@ -15,12 +16,12 @@ const steps = [
       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M12 8v13m0-13V6a4 4 0 00-4-4H6a4 4 0 00-4 4v2h4m8 0V6a4 4 0 014-4h2a4 4 0 014 4v2h-4M3 10h18"/>
     </svg>
   )},
-  { label: 'Preview List', icon: (
-    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
-    </svg>
-  )},
+//   { label: 'Preview List', icon: (
+//     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+//       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+//       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+//     </svg>
+//   )},
   { label: 'Invitations', icon: (
     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
@@ -93,22 +94,31 @@ export default function InvitePage() {
       <div className="w-[220px] min-h-screen bg-white border-r border-[#EEF1F6] flex flex-col flex-shrink-0">
 
         {/* Logo */}
-        <div className="flex items-center gap-3 px-5 pt-6 pb-5 border-b border-[#EEF1F6]">
-          <div className="w-9 h-9 bg-[#2563FF] rounded-xl flex items-center justify-center flex-shrink-0 shadow-[0_4px_10px_rgba(37,99,255,0.25)]">
-            <svg className="w-[18px] h-[18px] text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v13m0-13V6a4 4 0 00-4-4H6a4 4 0 00-4 4v2h4m8 0V6a4 4 0 014-4h2a4 4 0 014 4v2h-4M3 10h18"/>
-            </svg>
-          </div>
-          <div>
-            <p className="text-[#111827] font-bold text-[15px] leading-tight tracking-tight">PickMyGift</p>
-            <p className="text-[#98A2B3] text-[10px] font-semibold tracking-[0.12em] uppercase">Event Management</p>
-          </div>
-        </div>
-
+        <div className="px-5 pt-6 pb-5 border-b border-[#EEF1F6]">
+  <Link href="/dashboard" className="flex items-center gap-3 group">
+    <div className="w-10 h-10 rounded-xl bg-[#EEF3FF] flex items-center justify-center flex-shrink-0 overflow-hidden">
+      <img
+        src="/gift-removebg.png"
+        alt="PickMyGift-logo"
+        width={32}
+        height={32}
+        style={{ objectFit: 'contain' }}
+      />
+    </div>
+    <div className="flex flex-col">
+      <span className="text-[24px] font-extrabold tracking-[-0.03em] text-[#111827] leading-none">
+  PickMyGift
+</span>
+      {/* <span className="text-[11px] text-[#98A2B3] font-medium mt-1">
+        Smart Event Platform
+      </span> */}
+    </div>
+  </Link>
+</div>
         {/* Step info */}
         <div className="px-5 py-5 border-b border-[#EEF1F6]">
           <p className="text-[#2563FF] font-bold text-[15px] leading-tight mb-0.5">Create Event</p>
-          <p className="text-[#98A2B3] text-[12px] font-medium">Step 4 of 4</p>
+          <p className="text-[#98A2B3] text-[12px] font-medium">Step 3 of 3</p>
         </div>
 
         {/* Steps nav */}
@@ -219,18 +229,9 @@ export default function InvitePage() {
                 </>
               )}
             </button>
-            <button
-              onClick={handleEmail}
-              className="flex-1 flex items-center justify-center gap-2 border border-[#D0D5DD] text-[#344054] text-sm font-semibold py-3 rounded-xl hover:bg-gray-50 transition-all"
-            >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-              </svg>
-              Share via Email
-            </button>
           </div>
 
-          {/* WhatsApp + QR */}
+          {/* WhatsApp */}
           <div className="flex justify-center gap-8 pt-4 border-t border-[#EEF1F6]">
             <button
               onClick={handleWhatsApp}
@@ -260,7 +261,7 @@ export default function InvitePage() {
               <span className="text-xs font-medium">Socials</span>
             </button>
 
-            <button
+            {/* <button
               onClick={() => alert('QR Code feature coming soon!')}
               className="flex flex-col items-center gap-2 text-[#98A2B3] hover:text-[#111827] transition-colors"
             >
@@ -270,7 +271,7 @@ export default function InvitePage() {
                 </svg>
               </div>
               <span className="text-xs font-medium">QR Code</span>
-            </button>
+            </button> */}
           </div>
         </div>
 

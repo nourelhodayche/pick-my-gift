@@ -6,6 +6,7 @@ import Link from 'next/link'
 import Sidebar from '@/components/layout/Sidebar'
 import api from '@/lib/api'
 import { getUser, isAuthenticated } from '@/lib/auth'
+import TopBar from '@/components/layout/Topbar'
 
 function getGreeting() {
   const hour = new Date().getHours()
@@ -46,8 +47,10 @@ export default function DashboardPage() {
   return (
     <div className="flex min-h-screen bg-[#F8F9FC]">
       <Sidebar />
-
       <div className="flex-1 flex flex-col min-w-0">
+    
+    <TopBar title="Dashboard" />
+
 
         {/* Header */}
         <div className="bg-white border-b border-[#EEF1F6] px-10 py-6 flex items-center justify-between">
@@ -127,47 +130,6 @@ export default function DashboardPage() {
             ))}
           </div>
 
-          {/* Quick Actions */}
-          <div className="bg-white rounded-[28px] border border-[#EEF1F6] p-6">
-            <h2 className="text-[15px] font-bold text-[#111827] mb-5">Quick Actions</h2>
-            <div className="grid grid-cols-3 gap-4">
-              {[
-                {
-                  label: 'Create New Event',
-                  desc: 'Start a new gift registry',
-                  href: '/events/new',
-                  color: 'bg-blue-50 text-[#2563FF]',
-                  icon: <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4"/></svg>
-                },
-                {
-                  label: 'My Events',
-                  desc: 'View all your events',
-                  href: '/events/mine',
-                  color: 'bg-orange-50 text-orange-500',
-                  icon: <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                },
-                {
-                  label: 'My Reservations',
-                  desc: 'Gifts you have reserved',
-                  href: '/reservations',
-                  color: 'bg-pink-50 text-pink-500',
-                  icon: <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
-                },
-              ].map(action => (
-                <Link key={action.label} href={action.href}>
-                  <div className="flex items-center gap-4 p-4 border border-[#EEF1F6] rounded-2xl hover:border-[#2563FF]/20 hover:shadow-[0_2px_8px_rgba(37,99,255,0.06)] transition-all cursor-pointer group">
-                    <div className={`w-10 h-10 ${action.color} rounded-xl flex items-center justify-center flex-shrink-0`}>
-                      {action.icon}
-                    </div>
-                    <div>
-                      <p className="text-sm font-semibold text-[#111827] group-hover:text-[#2563FF] transition-colors">{action.label}</p>
-                      <p className="text-xs text-[#98A2B3]">{action.desc}</p>
-                    </div>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
 
           {/* Recent Events */}
           <div className="bg-white rounded-[28px] border border-[#EEF1F6] p-6">
@@ -220,6 +182,49 @@ export default function DashboardPage() {
               </div>
             )}
           </div>
+
+{/* Quick Actions */}
+          <div className="bg-white rounded-[28px] border border-[#EEF1F6] p-6">
+            <h2 className="text-[15px] font-bold text-[#111827] mb-5">Quick Actions</h2>
+            <div className="grid grid-cols-3 gap-4">
+              {[
+                {
+                  label: 'Create New Event',
+                  desc: 'Start a new PickMyGift',
+                  href: '/events/new',
+                  color: 'bg-blue-50 text-[#2563FF]',
+                  icon: <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4"/></svg>
+                },
+                {
+                  label: 'My Events',
+                  desc: 'View all your events',
+                  href: '/events/mine',
+                  color: 'bg-orange-50 text-orange-500',
+                  icon: <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                },
+                {
+                  label: 'My Reservations',
+                  desc: 'Gifts you have reserved',
+                  href: '/reservations',
+                  color: 'bg-pink-50 text-pink-500',
+                  icon: <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+                },
+              ].map(action => (
+                <Link key={action.label} href={action.href}>
+                  <div className="flex items-center gap-4 p-4 border border-[#EEF1F6] rounded-2xl hover:border-[#2563FF]/20 hover:shadow-[0_2px_8px_rgba(37,99,255,0.06)] transition-all cursor-pointer group">
+                    <div className={`w-10 h-10 ${action.color} rounded-xl flex items-center justify-center flex-shrink-0`}>
+                      {action.icon}
+                    </div>
+                    <div>
+                      <p className="text-sm font-semibold text-[#111827] group-hover:text-[#2563FF] transition-colors">{action.label}</p>
+                      <p className="text-xs text-[#98A2B3]">{action.desc}</p>
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+
         </main>
       </div>
     </div>

@@ -28,8 +28,6 @@ function GuestAvatars({ attendees, count }) {
             className={`relative w-7 h-7 rounded-full border-2 border-white flex items-center justify-center text-[10px] font-bold cursor-default group/avatar ${colors[i % colors.length]}`}
           >
             {attendee.user.name?.charAt(0).toUpperCase()}
-
-            {/* Tooltip */}
             <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 bg-[#111827] text-white text-[11px] font-medium rounded-lg whitespace-nowrap opacity-0 group-hover/avatar:opacity-100 transition-opacity pointer-events-none z-10">
               {attendee.user.name}
               <div className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-[#111827]" />
@@ -37,11 +35,9 @@ function GuestAvatars({ attendees, count }) {
           </div>
         ))}
       </div>
-
       {count > 3 && (
         <span className="text-xs text-[#98A2B3] font-medium">+{count - 3} more</span>
       )}
-
       {count > 0 && (
         <span className="text-xs text-[#98A2B3]">{count} guest{count > 1 ? 's' : ''}</span>
       )}

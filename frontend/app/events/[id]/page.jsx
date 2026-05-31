@@ -326,6 +326,16 @@ export default function EventDetailPage() {
     return () => { cancelled = true }
   }, [id])
 
+  const handleDeleteEvent = async () => {
+    if (!confirm("Are you sure you want to delete this event? This action cannot be undone.")) return
+    try {
+      await api.delete(`/api/events/${id}`)
+      router.push('/events/mine')
+    } catch {
+      alert("Could not delete event.")
+    }
+  }
+
   const handleReserve = async (giftId) => {
     setReservingId(giftId)
     try {
@@ -423,7 +433,7 @@ export default function EventDetailPage() {
                     </span>
                     {isOwner && (
                       <span style={{ fontSize: 12, fontWeight: 600, color: "#059669", background: "#ECFDF5", padding: "3px 10px", borderRadius: 20 }}>
-                        You're the organizer
+                        You&apos;re the organizer
                       </span>
                     )}
                   </div>
@@ -452,7 +462,7 @@ export default function EventDetailPage() {
                   </div>
                 </div>
 
-                <div style={{ display: "flex", gap: 10, flexShrink: 0 }}>
+                <div style={{ display: "flex", gap: 10, flexShrink: 0, flexWrap: "wrap" }}>
                   {isOwner && inviteToken && (
                     <button onClick={handleCopyInviteLink}
                       style={{
@@ -473,6 +483,17 @@ export default function EventDetailPage() {
                         color: "#fff", fontSize: 13, fontWeight: 600, cursor: "pointer"
                       }}>
                       <IconPlus /> Add Gift
+                    </button>
+                  )}
+                  {isOwner && (
+                    <button onClick={handleDeleteEvent}
+                      style={{
+                        display: "flex", alignItems: "center", gap: 7, padding: "10px 16px",
+                        border: "1.5px solid #FCA5A5", borderRadius: 12, background: "#FEF2F2",
+                        fontSize: 13, fontWeight: 600, color: "#EF4444",
+                        cursor: "pointer", transition: "all 0.2s"
+                      }}>
+                      <IconTrash /> Delete Event
                     </button>
                   )}
                 </div>
@@ -614,7 +635,6 @@ export default function EventDetailPage() {
         </main>
       </div>
 
-      {/* Add Gift Modal */}
       {showAddModal && (
         <AddGiftModal
           eventId={id}
@@ -623,7 +643,6 @@ export default function EventDetailPage() {
         />
       )}
 
-      {/* Confirm Reserve Modal */}
       {confirmGiftId && (
         <div style={{
           position: "fixed", inset: 0, background: "rgba(17,24,39,0.4)",

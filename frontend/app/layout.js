@@ -14,6 +14,9 @@ const geistMono = Geist_Mono({
 export const metadata = {
   title: "PickMyGift",
   description: "Effortless gift coordination",
+  icons: {
+    icon: '/gift-removebg.png',
+  },
 };
 
 export default function RootLayout({ children }) {
