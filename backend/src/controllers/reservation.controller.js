@@ -37,6 +37,20 @@ const reserveGift = async (req, res) => {
       return res.status(403).json({ message: 'You must join the event first' })
     }
 
+    // Vérifier que le user n'a pas déjà réservé un cadeau dans cet event
+const existingReservation = await prisma.reservation.findFirst({
+  where: {
+    userId: req.user.id,
+    eventId: gift.eventId
+  }
+})
+
+if (existingReservation) {
+  return res.status(400).json({ 
+    message: 'You have already reserved a gift for this event. Cancel your current reservation first.' 
+  })
+}
+
     // Créer la réservation + mettre à jour le statut du gift
     const [reservation] = await prisma.$transaction([
       prisma.reservation.create({
@@ -51,6 +65,16 @@ const reserveGift = async (req, res) => {
         data: { status: 'reserved' }
       })
     ])
+
+if (gift.event.ownerId !== req.user.id) {
+  await prisma.notification.create({
+    data: {
+      userId: gift.event.ownerId,
+       message: `${req.user.name} reserved a gift from your event "${gift.event.title}"`,
+      type: 'reservation'
+    }
+  })
+}
 
     res.status(201).json(reservation)
   } catch (error) {

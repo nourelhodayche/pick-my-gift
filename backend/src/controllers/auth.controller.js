@@ -81,6 +81,19 @@ const getMe = async (req, res) => {
   }
 }
 
+const updateProfile = async (req, res) => {
+  try {
+    const { name } = req.body
+    const user = await prisma.user.update({
+      where: { id: req.user.id },
+      data: { name },
+      select: { id: true, name: true, email: true, role: true }
+    })
+    res.json(user)
+  } catch (error) {
+    res.status(500).json({ message: 'Server error', error: error.message })
+  }
+}
 
+module.exports = { register, login, getMe, updateProfile }
 
-module.exports = { register, login, getMe }

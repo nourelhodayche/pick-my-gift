@@ -4,16 +4,25 @@ import { useState, useRef, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { getUser, clearAuth } from '@/lib/auth'
+import api from '@/lib/api'
 
 export default function TopBar({ title, children }) {
-  const user = getUser()
+  const [user, setUser] = useState(null)
+
+useEffect(() => {
+  setUser(getUser())
+}, [])
+
   const router = useRouter()
   const [showProfile, setShowProfile] = useState(false)
   const [showNotif, setShowNotif] = useState(false)
+  const [notifications, setNotifications] = useState([])
+  const [loadingNotif, setLoadingNotif] = useState(false)
   const profileRef = useRef(null)
   const notifRef = useRef(null)
 
-  // Close dropdowns on outside click
+  const unreadCount = notifications.filter(n => !n.read).length
+
   useEffect(() => {
     const handleClick = (e) => {
       if (profileRef.current && !profileRef.current.contains(e.target)) setShowProfile(false)
@@ -23,80 +32,144 @@ export default function TopBar({ title, children }) {
     return () => document.removeEventListener('mousedown', handleClick)
   }, [])
 
+  const fetchNotifications = async () => {
+    setLoadingNotif(true)
+    try {
+      const res = await api.get('/api/notifications')
+      setNotifications(res.data)
+    } catch {}
+    finally { setLoadingNotif(false) }
+  }
+
+  const handleToggleNotif = () => {
+    const next = !showNotif
+    setShowNotif(next)
+    setShowProfile(false)
+    if (next) fetchNotifications()
+  }
+
+  const handleMarkAllRead = async () => {
+    try {
+      await api.patch('/api/notifications/read-all')
+      setNotifications(prev => prev.map(n => ({ ...n, read: true })))
+    } catch {}
+  }
+
+  const handleMarkRead = async (id) => {
+    try {
+      await api.patch(`/api/notifications/${id}/read`)
+      setNotifications(prev => prev.map(n => n.id === id ? { ...n, read: true } : n))
+    } catch {}
+  }
+
   const handleLogout = () => {
     clearAuth()
     router.push('/login')
   }
 
+  const getNotifIcon = (type) => {
+    if (type === 'reservation') return (
+      <svg className="w-4 h-4 text-[#2563FF]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v13m0-13V6a4 4 0 00-4-4H6a4 4 0 00-4 4v2h4m8 0V6a4 4 0 014-4h2a4 4 0 014 4v2h-4M3 10h18"/>
+      </svg>
+    )
+    if (type === 'join') return (
+      <svg className="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/>
+      </svg>
+    )
+    return (
+      <svg className="w-4 h-4 text-[#98A2B3]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+      </svg>
+    )
+  }
+
+  const formatTime = (date) => {
+    const diff = Date.now() - new Date(date).getTime()
+    const min = Math.floor(diff / 60000)
+    if (min < 1) return 'Just now'
+    if (min < 60) return `${min} min ago`
+    const h = Math.floor(min / 60)
+    if (h < 24) return `${h}h ago`
+    return new Date(date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+  }
+
   return (
     <header className="h-16 bg-white border-b border-[#EEF1F6] flex items-center justify-between px-8 flex-shrink-0 sticky top-0 z-50">
 
-      {/* Left — Title */}
       <h1 className="text-[17px] font-bold text-[#111827] tracking-tight">{title}</h1>
 
-      {/* Right — Actions */}
       <div className="flex items-center gap-3">
         {children}
 
         {/* Notifications */}
         <div className="relative" ref={notifRef}>
           <button
-            onClick={() => { setShowNotif(!showNotif); setShowProfile(false) }}
+            onClick={handleToggleNotif}
             className="relative w-9 h-9 flex items-center justify-center rounded-xl hover:bg-[#F8F9FC] border border-[#EEF1F6] transition-all"
           >
             <svg className="w-[18px] h-[18px] text-[#667085]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
             </svg>
-            {/* Badge */}
-            <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full border-2 border-white" />
+            {unreadCount > 0 && (
+              <span className="absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full border-2 border-white flex items-center justify-center text-[9px] font-bold text-white">
+                {unreadCount > 9 ? '9+' : unreadCount}
+              </span>
+            )}
           </button>
 
-          {/* Notifications Dropdown */}
           {showNotif && (
             <div className="absolute right-0 top-12 w-80 bg-white border border-[#EEF1F6] rounded-2xl shadow-[0_8px_30px_rgba(16,24,40,0.1)] z-50 overflow-hidden">
               <div className="px-5 py-4 border-b border-[#EEF1F6] flex items-center justify-between">
-                <p className="text-sm font-bold text-[#111827]">Notifications</p>
-                <span className="text-xs text-[#2563FF] font-semibold cursor-pointer hover:underline">Mark all read</span>
+                <div className="flex items-center gap-2">
+                  <p className="text-sm font-bold text-[#111827]">Notifications</p>
+                  {unreadCount > 0 && (
+                    <span className="text-xs font-bold text-white bg-red-500 px-1.5 py-0.5 rounded-full">
+                      {unreadCount}
+                    </span>
+                  )}
+                </div>
+                {unreadCount > 0 && (
+                  <button onClick={handleMarkAllRead} className="text-xs text-[#2563FF] font-semibold hover:underline">
+                    Mark all read
+                  </button>
+                )}
               </div>
 
-              <div className="divide-y divide-[#F2F4F7]">
-                {[
-                  {
-                    icon: '🎁',
-                    text: 'Someone reserved a gift from your event',
-                    time: '2 min ago',
-                    unread: true
-                  },
-                  {
-                    icon: '👋',
-                    text: 'A new guest joined your event',
-                    time: '1 hour ago',
-                    unread: true
-                  },
-                  {
-                    icon: '✅',
-                    text: 'Your reservation was confirmed',
-                    time: 'Yesterday',
-                    unread: false
-                  }
-                ].map((notif, i) => (
-                  <div key={i} className={`flex items-start gap-3 px-5 py-3.5 hover:bg-[#F8F9FC] cursor-pointer transition-colors ${notif.unread ? 'bg-blue-50/30' : ''}`}>
-                    <div className="w-8 h-8 rounded-xl bg-[#F2F4F7] flex items-center justify-center text-sm flex-shrink-0 mt-0.5">
-                      {notif.icon}
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <p className="text-[13px] text-[#344054] leading-snug">{notif.text}</p>
-                      <p className="text-[11px] text-[#98A2B3] mt-0.5">{notif.time}</p>
-                    </div>
-                    {notif.unread && (
-                      <div className="w-2 h-2 bg-[#2563FF] rounded-full flex-shrink-0 mt-1.5" />
-                    )}
+              <div className="divide-y divide-[#F2F4F7] max-h-72 overflow-y-auto">
+                {loadingNotif ? (
+                  <div className="py-8 text-center">
+                    <svg className="animate-spin h-5 w-5 text-[#2563FF] mx-auto" viewBox="0 0 24 24" fill="none">
+                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/>
+                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"/>
+                    </svg>
                   </div>
-                ))}
-              </div>
-
-              <div className="px-5 py-3 border-t border-[#EEF1F6] text-center">
-                <p className="text-xs text-[#2563FF] font-semibold cursor-pointer hover:underline">View all notifications</p>
+                ) : notifications.length === 0 ? (
+                  <div className="py-10 text-center">
+                    <svg className="w-8 h-8 text-[#D0D5DD] mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+                    </svg>
+                    <p className="text-sm text-[#98A2B3]">No notifications yet</p>
+                  </div>
+                ) : (
+                  notifications.map(notif => (
+                    <div
+                      key={notif.id}
+                      onClick={() => handleMarkRead(notif.id)}
+                      className={`flex items-start gap-3 px-5 py-3.5 hover:bg-[#F8F9FC] cursor-pointer transition-colors ${!notif.read ? 'bg-blue-50/40' : ''}`}
+                    >
+                      <div className={`w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5 ${notif.type === 'reservation' ? 'bg-blue-50' : notif.type === 'join' ? 'bg-green-50' : 'bg-[#F2F4F7]'}`}>
+                        {getNotifIcon(notif.type)}
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <p className="text-[13px] text-[#344054] leading-snug">{notif.message}</p>
+                        <p className="text-[11px] text-[#98A2B3] mt-0.5">{formatTime(notif.createdAt)}</p>
+                      </div>
+                      {!notif.read && <div className="w-2 h-2 bg-[#2563FF] rounded-full flex-shrink-0 mt-1.5" />}
+                    </div>
+                  ))
+                )}
               </div>
             </div>
           )}
@@ -120,50 +193,33 @@ export default function TopBar({ title, children }) {
             </svg>
           </button>
 
-          {/* Profile Dropdown */}
           {showProfile && (
             <div className="absolute right-0 top-12 w-56 bg-white border border-[#EEF1F6] rounded-2xl shadow-[0_8px_30px_rgba(16,24,40,0.1)] z-50 overflow-hidden">
-
-              {/* User info */}
               <div className="px-4 py-3.5 border-b border-[#EEF1F6]">
-                <p className="text-sm font-bold text-[#111827]">{user?.name}</p>
-                <p className="text-xs text-[#98A2B3] truncate">{user?.email}</p>
+                <div className="flex items-center gap-3">
+                  <div className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0 ${user?.role === 'admin' ? 'bg-purple-100 text-purple-600' : 'bg-blue-100 text-[#2563FF]'}`}>
+                    {user?.name?.charAt(0).toUpperCase()}
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-sm font-bold text-[#111827] truncate">{user?.name}</p>
+                    <p className="text-xs text-[#98A2B3] truncate">{user?.email}</p>
+                  </div>
+                </div>
               </div>
 
-              {/* Links */}
               <div className="py-1.5">
-                <Link href="/dashboard"
+                <Link
+                  href="/profile"
                   onClick={() => setShowProfile(false)}
                   className="flex items-center gap-3 px-4 py-2.5 text-sm text-[#344054] hover:bg-[#F8F9FC] transition-colors"
                 >
                   <svg className="w-4 h-4 text-[#98A2B3]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
                   </svg>
-                  Dashboard
-                </Link>
-
-                <Link href="/reservations"
-                  onClick={() => setShowProfile(false)}
-                  className="flex items-center gap-3 px-4 py-2.5 text-sm text-[#344054] hover:bg-[#F8F9FC] transition-colors"
-                >
-                  <svg className="w-4 h-4 text-[#98A2B3]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
-                  </svg>
-                  My Reservations
-                </Link>
-
-                <Link href="/events/new"
-                  onClick={() => setShowProfile(false)}
-                  className="flex items-center gap-3 px-4 py-2.5 text-sm text-[#344054] hover:bg-[#F8F9FC] transition-colors"
-                >
-                  <svg className="w-4 h-4 text-[#98A2B3]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M12 4v16m8-8H4"/>
-                  </svg>
-                  Create Event
+                  View Profile
                 </Link>
               </div>
 
-              {/* Logout */}
               <div className="border-t border-[#EEF1F6] py-1.5">
                 <button
                   onClick={handleLogout}

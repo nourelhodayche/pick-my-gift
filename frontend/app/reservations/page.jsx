@@ -99,9 +99,9 @@ export default function ReservationsPage() {
                   {/* Gift Info */}
                   <div className="flex-1 min-w-0">
                     <p className="font-semibold text-[#111827] text-[14px] truncate">{reservation.gift?.name}</p>
-                    {reservation.gift?.price && (
-                      <p className="text-[#2563FF] font-bold text-[15px] mt-0.5">{reservation.gift.price} MAD</p>
-                    )}
+                    {/* {reservation.gift?.price && (
+                     <p className="text-[#2563FF] font-bold text-[15px] mt-0.5">{reservation.gift.price} MAD</p>
+                    )} */}
                     {reservation.gift?.event && (
                       <p className="text-[#98A2B3] text-xs mt-1 flex items-center gap-1.5">
                         <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

@@ -9,6 +9,7 @@ const invitationRoutes = require('./routes/invitation.routes')
 const reservationRoutes = require('./routes/reservation.routes')
 const passport = require('./config/passport')
 const adminRoutes = require('./routes/admin.routes')
+const notificationRoutes = require('./routes/notification.routes')
 
 const app = express()
 
@@ -27,6 +28,8 @@ app.use('/api/gifts', giftRoutes)
 app.use('/api/invitations', invitationRoutes)
 app.use('/api/reservations', reservationRoutes)
 app.use('/api/admin', adminRoutes)
+app.use('/api/notifications', notificationRoutes)
+
 
 app.get('/', (req, res) => {
   res.json({ message: 'GiftList API running' })

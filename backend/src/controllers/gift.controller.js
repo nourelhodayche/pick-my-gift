@@ -60,7 +60,7 @@ const scrapeProduct = async (req, res) => {
     return res.json({
       title: data.title,
       image: data.image,
-      price: cleanPrice(data.price),
+    //   price: cleanPrice(data.price),
       url
     })
   } catch (puppeteerError) {
@@ -77,7 +77,7 @@ const scrapeProduct = async (req, res) => {
       return res.json({
         title: data.title || data.ogTitle,
         image: data.image?.url || data.ogImage,
-        price: cleanPrice(data.price),
+        // price: cleanPrice(data.price),
         url
       })
     } catch (mlError) {
@@ -108,7 +108,7 @@ const addGift = async (req, res) => {
     }
 
     const gift = await prisma.gift.create({
-      data: { name, image, price, url, eventId }
+      data: { name, image, url, eventId }
     })
 
     res.status(201).json(gift)

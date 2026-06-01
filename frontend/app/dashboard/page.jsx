@@ -17,7 +17,14 @@ function getGreeting() {
 
 export default function DashboardPage() {
   const router = useRouter()
-  const user = getUser()
+const [user, setUser] = useState(null)
+const [greeting, setGreeting] = useState('')
+
+useEffect(() => {
+  setUser(getUser())
+  setGreeting(getGreeting())
+}, [])
+
   const [events, setEvents] = useState({ created: [], attending: [] })
   const [reservations, setReservations] = useState([])
   const [loading, setLoading] = useState(true)
@@ -56,7 +63,7 @@ export default function DashboardPage() {
         <div className="bg-white border-b border-[#EEF1F6] px-10 py-6 flex items-center justify-between">
           <div>
             <h1 className="text-[28px] leading-tight font-bold tracking-tight text-[#111827]">
-              {getGreeting()}, {user?.name?.split(' ')[0]}!
+              {greeting}, {user?.name?.split(' ')[0]}!
             </h1>
             <p className="text-[14px] text-[#98A2B3] mt-1 font-medium">
               Here's an overview of your activity.

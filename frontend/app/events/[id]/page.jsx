@@ -125,11 +125,11 @@ function GiftCard({ gift, isOwner, myReservations, onReserve, onCancel, onDelete
           <p style={{ margin: 0, fontWeight: 600, fontSize: 14, color: "#111827", lineHeight: 1.4, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
             {gift.name}
           </p>
-          {gift.price && (
+          {/* {gift.price && (
             <p style={{ margin: "4px 0 0", fontWeight: 700, fontSize: 16, color: "#2563FF" }}>
               {gift.price}
             </p>
-          )}
+          )} */}
         </div>
 
         <div style={{ marginTop: "auto", display: "flex", gap: 8, alignItems: "center" }}>

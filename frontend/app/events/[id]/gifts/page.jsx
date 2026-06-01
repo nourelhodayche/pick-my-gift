@@ -70,11 +70,10 @@ export default function AddGiftsPage() {
   setScraping(true)
   try {
     const scrapeRes = await api.post('/api/gifts/scrape', { url })
-    const { title, image, price } = scrapeRes.data
+    const { title, image } = scrapeRes.data
     await api.post(`/api/gifts/event/${id}`, {
       name: title,
       image,
-      price,
       url
     })
     setUrl('')
@@ -347,7 +346,6 @@ export default function AddGiftsPage() {
                   <tr className="border-b border-[#EEF1F6]">
                     <th className="text-left px-6 py-3 text-[11px] font-semibold text-[#98A2B3] uppercase tracking-wider w-16">Image</th>
                     <th className="text-left px-4 py-3 text-[11px] font-semibold text-[#98A2B3] uppercase tracking-wider">Product</th>
-                    <th className="text-left px-4 py-3 text-[11px] font-semibold text-[#98A2B3] uppercase tracking-wider w-32">Price</th>
                     <th className="text-left px-4 py-3 text-[11px] font-semibold text-[#98A2B3] uppercase tracking-wider w-28">Status</th>
                     <th className="px-4 py-3 w-16"></th>
                   </tr>
@@ -388,14 +386,7 @@ export default function AddGiftsPage() {
 )}
                       </td>
 
-                      {/* Price */}
-                      <td className="px-4 py-4">
-                        {gift.price ? (
-                          <span className="text-sm font-bold text-[#111827]">{gift.price}</span>
-                        ) : (
-                          <span className="text-sm text-[#98A2B3]">—</span>
-                        )}
-                      </td>
+                      
 
                       {/* Status */}
                       <td className="px-4 py-4">

@@ -44,7 +44,7 @@ export default function AdminReservationsPage() {
             <table className="w-full">
               <thead>
                 <tr className="border-b border-[#EEF1F6]">
-                  {['Gift', 'Reserved by', 'Event', 'Price', 'Date'].map(h => (
+                  {['Gift', 'Reserved by', 'Event' , 'Date'].map(h => (
                     <th key={h} className="text-left px-6 py-4 text-[11px] font-semibold text-[#98A2B3] uppercase tracking-wider">
                       {h}
                     </th>
@@ -88,11 +88,11 @@ export default function AdminReservationsPage() {
                       </div>
                     </td>
                     <td className="px-6 py-4 text-sm text-[#667085]">{res.gift?.event?.title}</td>
-                    <td className="px-6 py-4">
+                    {/* <td className="px-6 py-4">
                       {res.gift?.price && (
                         <span className="text-sm font-bold text-[#2563FF]">{res.gift.price}</span>
                       )}
-                    </td>
+                    </td> */}
                     <td className="px-6 py-4 text-sm text-[#98A2B3]">
                       {new Date(res.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
                     </td>

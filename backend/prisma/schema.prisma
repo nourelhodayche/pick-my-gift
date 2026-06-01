@@ -17,6 +17,7 @@ model User {
   events       Event[]
   reservations Reservation[]
   attendingEvents EventAttendee[]
+  notifications Notification[]
 }
 
 model Event {
@@ -76,4 +77,14 @@ model Reservation {
   createdAt DateTime @default(now())
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   gift      Gift     @relation(fields: [giftId], references: [id], onDelete: Cascade)
+}
+
+model Notification {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  message   String
+  type      String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 }

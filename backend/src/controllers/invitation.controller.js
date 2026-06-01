@@ -65,6 +65,14 @@ const joinEvent = async (req, res) => {
       }
     })
 
+await prisma.notification.create({
+  data: {
+    userId: invitation.event.ownerId,
+    message: `${req.user.name} joined your event "${invitation.event.title}"`,
+    type: 'join'
+  }
+})
+
     res.json({ message: 'Joined event successfully', eventId: invitation.event.id })
   } catch (error) {
     res.status(500).json({ message: 'Server error', error: error.message })
