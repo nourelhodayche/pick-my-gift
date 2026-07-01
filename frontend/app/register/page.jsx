@@ -77,6 +77,22 @@ const handleSubmit = async (e) => {
 
           {/* Left Panel */}
           <div className="hidden lg:flex lg:w-[45%] flex-col justify-between p-10 bg-gradient-to-br from-[#EEF2FF] to-[#F0FDF4]">
+            {/* Logo */}
+          <Link href="/" className="flex items-center gap-3 group">    
+      <img
+        src="/gift-removebg.png"
+        alt="PickMyGift-logo"
+        width={32}
+        height={32}
+        style={{ objectFit: 'contain' }}
+      />
+    <div className="flex flex-col">
+      <span className="text-[20px] font-bold text-[#111827] tracking-tight leading-none">
+        PickMyGift
+      </span>
+    </div>
+  </Link>
+
             <div>
               <span className="inline-block bg-teal-600 text-white text-[10px] font-bold px-3 py-1 rounded-full tracking-[0.1em] uppercase mb-5">
                 Aetheric Gift System
@@ -113,6 +129,7 @@ const handleSubmit = async (e) => {
 
           {/* Right Panel */}
           <div className="flex-1 p-10">
+            
             <h1 className="text-[26px] font-bold text-gray-900 mb-1">Create an account</h1>
             <p className="text-gray-400 text-sm mb-6">Start planning your next event in minutes.</p>
 

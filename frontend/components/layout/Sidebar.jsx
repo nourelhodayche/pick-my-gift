@@ -109,7 +109,7 @@ export default function Sidebar() {
 
   const handleLogout = () => {
     clearAuth()
-    router.push('/login')
+    window.location.href = '/login'
   }
 
   if (!mounted) {
@@ -186,7 +186,7 @@ export default function Sidebar() {
         })}
       </nav>
 
-      {/* New Event Button — user only */}
+      {/* New Event Button — user only
       {!isAdmin && (
         <div className="px-4 pb-4">
           <Link
@@ -199,38 +199,53 @@ export default function Sidebar() {
             New Event
           </Link>
         </div>
-      )}
+      )} */}
 
       {/* User Info — normal user */}
-      {!isAdmin && (
-        <div className="px-4 py-4 border-t border-[#EEF1F6]">
-          <div className="flex items-center gap-3 mb-3">
-            <div className="w-9 h-9 rounded-full bg-[#EEF3FF] flex items-center justify-center flex-shrink-0">
-              <span className="text-[#2563FF] text-sm font-bold">
-                {user?.name?.charAt(0)?.toUpperCase() || 'U'}
-              </span>
-            </div>
-            <div className="min-w-0 flex-1">
-              <p className="text-[13px] font-semibold text-[#111827] truncate">
-                {user?.name || 'User'}
-              </p>
-              <p className="text-[11px] text-[#98A2B3] truncate">
-                {user?.email || 'user@email.com'}
-              </p>
-            </div>
-          </div>
+{!isAdmin && (
+  <div className="p-3 border-t border-[#EEF1F6]">
+    <div className="flex items-center justify-between p-3 rounded-xl border border-[#EEF1F6] bg-white shadow-sm">
 
-          <button
-            onClick={handleLogout}
-            className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] font-medium text-[#667085] hover:bg-red-50 hover:text-red-500 transition-all w-full"
-          >
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
-            </svg>
-            Logout
-          </button>
+      <div className="flex items-center gap-3 min-w-0">
+        <div className="w-10 h-10 rounded-full bg-[#EEF3FF] flex items-center justify-center flex-shrink-0">
+          <span className="text-[#2563FF] text-sm font-bold">
+            {user?.name?.charAt(0)?.toUpperCase() || 'U'}
+          </span>
         </div>
-      )}
+
+        <div className="min-w-0">
+          <p className="text-[13px] font-semibold text-[#111827] truncate">
+            {user?.name || 'User'}
+          </p>
+          <p className="text-[11px] text-[#98A2B3] truncate">
+            {user?.email || 'user@email.com'}
+          </p>
+        </div>
+      </div>
+
+      <button
+        onClick={handleLogout}
+        className="p-2 rounded-lg text-[#667085] hover:bg-red-50 hover:text-red-500 transition-all"
+        title="Logout"
+      >
+        <svg
+          className="w-5 h-5"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={1.8}
+            d="M17 16l4-4m0 0l-4-4m4 4H9m4 5H7a2 2 0 01-2-2V7a2 2 0 012-2h6"
+          />
+        </svg>
+      </button>
+
+    </div>
+  </div>
+)}
 
       {/* Logout — admin */}
       {isAdmin && (

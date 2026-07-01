@@ -112,9 +112,7 @@ export default function CreateEventPage() {
       <div className="w-[220px] min-h-screen bg-white border-r border-[#EEF1F6] flex flex-col flex-shrink-0">
 
         {/* Logo */}
-        <div className="px-5 pt-6 pb-5 border-b border-[#EEF1F6]">
-  <Link href="/dashboard" className="flex items-center gap-3 group">
-    <div className="w-10 h-10 rounded-xl bg-[#EEF3FF] flex items-center justify-center flex-shrink-0 overflow-hidden">
+        <div className="px-5 pt-6 pb-5 border-b border-[#EEF1F6]">  <Link href="/dashboard" className="flex items-center gap-3 group">    <div className="w-10 h-10 rounded-xl bg-[#EEF3FF] flex items-center justify-center flex-shrink-0 overflow-hidden">
       <img
         src="/gift-removebg.png"
         alt="PickMyGift-logo"

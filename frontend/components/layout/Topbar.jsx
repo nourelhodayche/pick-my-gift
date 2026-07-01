@@ -24,13 +24,17 @@ useEffect(() => {
   const unreadCount = notifications.filter(n => !n.read).length
 
   useEffect(() => {
-    const handleClick = (e) => {
-      if (profileRef.current && !profileRef.current.contains(e.target)) setShowProfile(false)
-      if (notifRef.current && !notifRef.current.contains(e.target)) setShowNotif(false)
+  const handleClick = (e) => {
+    if (profileRef.current && !profileRef.current.contains(e.target)) {
+      setShowProfile(false)
     }
-    document.addEventListener('mousedown', handleClick)
-    return () => document.removeEventListener('mousedown', handleClick)
-  }, [])
+    if (notifRef.current && !notifRef.current.contains(e.target)) {
+      setShowNotif(false)
+    }
+  }
+  document.addEventListener('click', handleClick)
+  return () => document.removeEventListener('click', handleClick)
+}, [])
 
   const fetchNotifications = async () => {
     setLoadingNotif(true)
@@ -64,7 +68,7 @@ useEffect(() => {
 
   const handleLogout = () => {
     clearAuth()
-    router.push('/login')
+    window.location.href = '/login'
   }
 
   const getNotifIcon = (type) => {

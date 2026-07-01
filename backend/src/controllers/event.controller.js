@@ -129,7 +129,37 @@ const deleteEvent = async (req, res) => {
     res.json({ message: 'Event deleted' })
   } catch (error) {
     res.status(500).json({ message: 'Server error', error: error.message })
+  }  
+}
+
+const updateEvent = async (req, res) => {
+  try {
+    const { title, description, date, location, eventType, guestCount, coverImage } = req.body
+    const eventId = parseInt(req.params.id)
+
+    const event = await prisma.event.findUnique({ where: { id: eventId } })
+
+    if (!event) return res.status(404).json({ message: 'Event not found' })
+    if (event.ownerId !== req.user.id) return res.status(403).json({ message: 'Not authorized' })
+
+    const updated = await prisma.event.update({
+      where: { id: eventId },
+      data: {
+        title,
+        description,
+        date: date ? new Date(date) : null,
+        location,
+        eventType,
+        guestCount: guestCount ? parseInt(guestCount) : null,
+        coverImage
+      }
+    })
+
+    res.json(updated)
+  } catch (error) {
+    res.status(500).json({ message: 'Server error', error: error.message })
   }
 }
 
-module.exports = { createEvent, getMyEvents, getEventById, deleteEvent }
+module.exports = { createEvent, getMyEvents, getEventById, deleteEvent, updateEvent }
+

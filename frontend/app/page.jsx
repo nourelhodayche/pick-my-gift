@@ -102,7 +102,7 @@ export default function LandingPage() {
         display: 'flex', alignItems: 'center', justifyContent: 'space-between'
       }}>
         
-        <Link href="/dashboard" className="flex items-center gap-3 group">
+        <Link href="/" className="flex items-center gap-3 group">
           <div className="w-10 h-10 rounded-xl bg-[#EEF3FF] flex items-center justify-center flex-shrink-0 overflow-hidden">
             <img
               src="/gift-removebg.png"
@@ -118,12 +118,16 @@ export default function LandingPage() {
         </Link>
      
         <div style={{ display: 'flex', alignItems: 'center', gap: 32 }}>
-          {['Features', 'How it works', 'About'].map(item => (
-            <a key={item} href={`#${item.toLowerCase().replace(' ', '-')}`}
-              style={{ fontSize: 14, color: '#667085', textDecoration: 'none', fontWeight: 500 }}>
-              {item}
-            </a>
-          ))}
+         {[
+  { label: 'Features', href: '#features' },
+  { label: 'How it works', href: '#how-it-works' },
+  { label: 'About', href: '/about' },
+].map(item => (
+  <a key={item.label} href={item.href}
+    style={{ fontSize: 14, color: '#667085', textDecoration: 'none', fontWeight: 500 }}>
+    {item.label}
+  </a>
+))}
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
@@ -314,6 +318,8 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
+
+<div className="h-15"></div>
 
       {/* Categories */}
 <section style={{ padding: '0 48px 80px' }}>
@@ -522,7 +528,40 @@ export default function LandingPage() {
   </div>
 </section>
 
-<div className="h-24"></div>
+<div className="h-30"></div>
+
+{/* CTA Banner */}
+      <section style={{ padding: '0 48px 80px', marginTop: 40 }}>
+        <div style={{
+          maxWidth: 1200, margin: '0 auto',
+          background: 'linear-gradient(135deg, #2563FF, #1E40AF)',
+          borderRadius: 28,
+          padding: '56px 40px',
+          textAlign: 'center',
+          boxShadow: '0 20px 50px rgba(37,99,255,0.25)'
+        }}>
+          <h2 style={{
+            color: '#fff', fontSize: 30, fontWeight: 800,
+            margin: '0 0 14px', letterSpacing: '-0.5px'
+          }}>
+            Ready to start your next event?
+          </h2>
+          <p style={{
+            color: 'rgba(255,255,255,0.85)', fontSize: 15,
+            margin: '0 0 28px', maxWidth: 460, marginLeft: 'auto', marginRight: 'auto'
+          }}>
+            Create your registry in minutes and let your guests do the rest.
+          </p>
+          <Link href="/register" style={{
+            display: 'inline-flex', alignItems: 'center', gap: 8,
+            background: '#fff', color: '#2563FF', fontWeight: 700,
+            fontSize: 15, padding: '13px 32px', borderRadius: 12,
+            textDecoration: 'none', boxShadow: '0 8px 20px rgba(0,0,0,0.15)'
+          }}>
+            Get Started Free
+          </Link>
+        </div>
+      </section>
 
       {/* Footer */}
       <footer style={{ background: '#111827', padding: '60px 48px 32px' }}>
@@ -561,7 +600,7 @@ export default function LandingPage() {
           </div>
 
           <div style={{ borderTop: '1px solid #1F2937', paddingTop: 24, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <p style={{ margin: 0, fontSize: 13, color: '#6B7280' }}>© 2024 PickMyGift. All rights reserved.</p>
+            <p style={{ margin: 0, fontSize: 13, color: '#6B7280' }}>© 2026 PickMyGift. All rights reserved.</p>
             <p style={{ margin: 0, fontSize: 13, color: '#6B7280' }}>Designed for Delight · Made for Sharing</p>
           </div>
         </div>

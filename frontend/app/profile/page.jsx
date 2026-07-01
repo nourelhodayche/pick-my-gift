@@ -68,7 +68,7 @@ export default function ProfilePage() {
               <h2 className="text-xl font-bold text-[#111827] mb-1">{user?.name}</h2>
               <p className="text-sm text-[#98A2B3] mb-3">{user?.email}</p>
               <span className={`text-xs font-bold px-3 py-1 rounded-full ${user?.role === 'admin' ? 'bg-purple-50 text-purple-600' : 'bg-blue-50 text-[#2563FF]'}`}>
-                {user?.role === 'admin' ? '⚡ Administrator' : '👤 User'}
+                {user?.role === 'admin' ? 'Administrator' : 'User'}
               </span>
             </div>
 

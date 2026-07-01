@@ -91,9 +91,7 @@ export default function LoginPage() {
         <div className="max-w-[400px] w-full mx-auto">
 
           {/* Logo */}
-              <div className="px-5 pt-6 pb-5 border-b border-[#EEF1F6]">
-  <Link href="/dashboard" className="flex items-center gap-3 group">
-    <div className="w-10 h-10 rounded-xl bg-[#EEF3FF] flex items-center justify-center flex-shrink-0 overflow-hidden">
+              <div className="px-5 pt-6 pb-5 border-b border-[#EEF1F6]">  <Link href="/" className="flex items-center gap-3 group">    <div className="w-10 h-10 rounded-xl bg-[#EEF3FF] flex items-center justify-center flex-shrink-0 overflow-hidden">
       <img
         src="/gift-removebg.png"
         alt="PickMyGift-logo"
@@ -203,14 +201,14 @@ export default function LoginPage() {
               </div>
             </div>
 
-            <div className="flex items-center gap-2 pt-1">
+            {/* <div className="flex items-center gap-2 pt-1">
               <input
                 type="checkbox"
                 id="remember"
                 className="w-4 h-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
               />
               <label htmlFor="remember" className="text-sm text-gray-600">Remember me for 30 days</label>
-            </div>
+            </div> */}
 
             <button
               type="submit"

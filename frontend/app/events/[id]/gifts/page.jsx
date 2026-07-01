@@ -120,9 +120,7 @@ export default function AddGiftsPage() {
       <div className="w-[220px] min-h-screen bg-white border-r border-[#EEF1F6] flex flex-col flex-shrink-0">
 
         {/* Logo */}
-        <div className="px-5 pt-6 pb-5 border-b border-[#EEF1F6]">
-  <Link href="/dashboard" className="flex items-center gap-3 group">
-    <div className="w-10 h-10 rounded-xl bg-[#EEF3FF] flex items-center justify-center flex-shrink-0 overflow-hidden">
+        <div className="px-5 pt-6 pb-5 border-b border-[#EEF1F6]">  <Link href="/dashboard" className="flex items-center gap-3 group">    <div className="w-10 h-10 rounded-xl bg-[#EEF3FF] flex items-center justify-center flex-shrink-0 overflow-hidden">
       <img
         src="/gift-removebg.png"
         alt="PickMyGift-logo"
@@ -145,7 +143,7 @@ export default function AddGiftsPage() {
         {/* Step info */}
         <div className="px-5 py-5 border-b border-[#EEF1F6]">
           <p className="text-[#2563FF] font-bold text-[15px] leading-tight mb-0.5">Create Event</p>
-          <p className="text-[#98A2B3] text-[12px] font-medium">Step 2 of 4</p>
+          <p className="text-[#98A2B3] text-[12px] font-medium">Step 2 of 3</p>
         </div>
 
         {/* Steps nav */}
