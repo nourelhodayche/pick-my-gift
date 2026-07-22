@@ -4,23 +4,59 @@ import { useEffect } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { setAuth } from '@/lib/auth'
 
+const API_URL = 'http://localhost:5000'
+
 export default function AuthCallback() {
   const router = useRouter()
   const params = useSearchParams()
 
   useEffect(() => {
-    const token = params.get('token')
-    const user = params.get('user')
+    const run = async () => {
+      const token = params.get('token')
+      const user = params.get('user')
 
-    if (token && user) {
+      if (!token || !user) {
+        router.push('/login')
+        return
+      }
+
       setAuth(token, JSON.parse(decodeURIComponent(user)))
+
+      // --- Vérifie si un event était en attente de création ---
+      const pendingEventRaw = sessionStorage.getItem('pendingEvent')
+
+      if (pendingEventRaw) {
+        sessionStorage.removeItem('pendingEvent')
+        try {
+          const { title, eventType } = JSON.parse(pendingEventRaw)
+
+          const eventRes = await fetch(`${API_URL}/api/events`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${token}`
+            },
+            body: JSON.stringify({ title, eventType })
+          })
+
+          const eventData = await eventRes.json()
+
+          if (eventRes.ok) {
+            router.push(`/events/${eventData.id}/gifts`)
+            return
+          }
+        } catch (err) {
+          // en cas d'échec, on retombe sur le comportement normal ci-dessous
+        }
+      }
+      // --- fin ---
 
       const redirectTo = localStorage.getItem('redirectAfterLogin') || '/dashboard'
       localStorage.removeItem('redirectAfterLogin')
       router.push(redirectTo)
-    } else {
-      router.push('/login')
     }
+
+    run()
   }, [])
 
   return (

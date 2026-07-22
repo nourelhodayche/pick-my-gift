@@ -38,7 +38,7 @@ export default function AboutPage() {
             />
           </div>
           <span className="text-[18px] font-bold text-[#111827] tracking-tight leading-none">
-            PickMyGift
+            مناسباتي
           </span>
         </Link>
 

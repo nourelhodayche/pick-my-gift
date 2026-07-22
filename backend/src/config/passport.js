@@ -18,7 +18,8 @@ passport.use(new GoogleStrategy({
         data: {
           name: profile.displayName,
           email: profile.emails[0].value,
-          password: 'google-oauth'
+          emailVerified: true
+          // phone, dateOfBirth, password restent null
         }
       })
     }

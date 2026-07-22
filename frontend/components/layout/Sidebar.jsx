@@ -4,10 +4,11 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { clearAuth, getUser } from '@/lib/auth'
+import { C } from '@/lib/theme'
 
 const navItems = [
   {
-    label: 'Dashboard',
+    label: 'لوحة التحكم',
     href: '/dashboard',
     icon: (
       <svg className="w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -16,7 +17,7 @@ const navItems = [
     )
   },
   {
-    label: 'My Events',
+    label: 'مناسباتي',
     href: '/events/mine',
     icon: (
       <svg className="w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -25,7 +26,7 @@ const navItems = [
     )
   },
   {
-    label: 'Create Event',
+    label: ' أنشئ مناسبة',
     href: '/events/new',
     icon: (
       <svg className="w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -34,7 +35,7 @@ const navItems = [
     )
   },
   {
-    label: 'My Reservations',
+    label: 'الحجوزات ',
     href: '/reservations',
     icon: (
       <svg className="w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -46,7 +47,7 @@ const navItems = [
 
 const adminNavItems = [
   {
-    label: 'Dashboard',
+    label: 'لوحة التحكم',
     href: '/admin',
     icon: (
       <svg className="w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -55,7 +56,7 @@ const adminNavItems = [
     )
   },
   {
-    label: 'Users',
+    label: 'المستخدمين',
     href: '/admin/users',
     icon: (
       <svg className="w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -64,7 +65,7 @@ const adminNavItems = [
     )
   },
   {
-    label: 'Events',
+    label: 'المناسبات',
     href: '/admin/events',
     icon: (
       <svg className="w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -73,7 +74,7 @@ const adminNavItems = [
     )
   },
   {
-    label: 'Reservations',
+    label: 'الحجوزات',
     href: '/admin/reservations',
     icon: (
       <svg className="w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -82,7 +83,7 @@ const adminNavItems = [
     )
   },
   {
-    label: 'User Mode',
+    label: 'واجهة المستخدم',
     href: '/dashboard',
     icon: (
       <svg className="w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -92,8 +93,7 @@ const adminNavItems = [
   }
 ]
 
-
-export default function Sidebar() {
+export default function Sidebar({ isOpen, onClose }) {
   const pathname = usePathname()
   const router = useRouter()
   const [mounted, setMounted] = useState(false)
@@ -104,163 +104,207 @@ export default function Sidebar() {
     setMounted(true)
   }, [])
 
+  useEffect(() => {
+    if (onClose) onClose()
+  }, [pathname])
+
+  useEffect(() => {
+    document.body.style.overflow = isOpen ? 'hidden' : ''
+    return () => { document.body.style.overflow = '' }
+  }, [isOpen])
+
   const isAdmin = user?.role === 'admin'
   const items = isAdmin ? adminNavItems : navItems
 
-  const handleLogout = () => {
+  const handleLogout = (e) => {
+    e.preventDefault()
+    e.stopPropagation()
     clearAuth()
-    window.location.href = '/login'
+    window.location.href = '/'
   }
 
   if (!mounted) {
-    return <aside className="w-[220px] min-h-screen bg-white border-r border-[#EEF1F6] flex flex-col flex-shrink-0" />
+    return (
+      <aside
+        className="hidden md:flex w-[220px] min-h-screen flex-col flex-shrink-0"
+        style={{ background: C.creamSoft, borderLeft: `1px solid rgba(36,28,20,0.08)` }}
+      />
+    )
   }
 
   return (
-    <aside className="w-[220px] min-h-screen bg-white border-r border-[#EEF1F6] flex flex-col flex-shrink-0">
+    <>
+      {/* Overlay mobile */}
+      <div
+        className={`
+          md:hidden fixed inset-0 z-40 transition-opacity duration-300
+          ${isOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}
+        `}
+        style={{ background: 'rgba(20,15,10,0.5)' }}
+        onClick={onClose}
+      />
 
-      {/* Logo */}
-      <div className="px-5 pt-6 pb-5 border-b border-[#EEF1F6]">
-        <Link href={isAdmin ? '/admin' : '/dashboard'} className="flex items-center gap-3 group">
-          <div className="w-10 h-10 rounded-xl bg-[#EEF3FF] flex items-center justify-center flex-shrink-0 overflow-hidden">
-            <img
-              src="/gift-removebg.png"
-              alt="PickMyGift-logo"
-              width={32}
-              height={32}
-              style={{ objectFit: 'contain' }}
-            />
-          </div>
-          <div className="flex flex-col">
-            <span className="text-[18px] font-bold text-[#111827] tracking-tight leading-none">
-              PickMyGift
-            </span>
-            {isAdmin && (
-              <span className="text-[10px] font-semibold text-purple-800 tracking-[0.1em] uppercase mt-0.5">
-                Admin Panel
-              </span>
-            )}
-          </div>
-        </Link>
-      </div>
-
-      {/* User Info — admin badge */}
-      {isAdmin && (
-        <div className="px-5 py-3 border-b border-[#EEF1F6] bg-purple-50">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-full bg-purple-100 flex items-center justify-center flex-shrink-0">
-              <span className="text-xs font-bold text-purple-800">
-                {user?.name?.charAt(0).toUpperCase()}
-              </span>
-            </div>
-            <div className="min-w-0">
-              <p className="text-[12px] font-semibold text-[#111827] truncate">{user?.name}</p>
-              <p className="text-[10px] font-bold text-purple-800">Administrator</p>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Nav */}
-      <nav className="flex-1 px-3 py-4 space-y-0.5">
-        {items.map((item) => {
-          const isActive = pathname === item.href
-          return (
-            <Link
-              key={item.label}
-              href={item.href}
-              className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13.5px] font-medium transition-all duration-150 ${
-                isActive
-                  ? isAdmin
-                    ? 'bg-purple-50 text-purple-800 font-semibold'
-                    : 'bg-[#EEF3FF] text-[#2563FF] font-semibold'
-                  : 'text-[#667085] hover:bg-[#F9FAFB] hover:text-[#111827]'
-              }`}
-            >
-              <span className={isActive ? (isAdmin ? 'text-purple-800' : 'text-[#2563FF]') : 'text-[#98A2B3]'}>
-                {item.icon}
-              </span>
-              {item.label}
-            </Link>
-          )
-        })}
-      </nav>
-
-      {/* New Event Button — user only
-      {!isAdmin && (
-        <div className="px-4 pb-4">
-          <Link
-            href="/events/new"
-            className="flex items-center justify-center gap-2 w-full bg-[#2563FF] hover:bg-[#1D4ED8] text-white text-[13.5px] font-semibold py-3 rounded-2xl transition-all shadow-[0_4px_12px_rgba(37,99,255,0.2)]"
-          >
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M12 4v16m8-8H4"/>
-            </svg>
-            New Event
-          </Link>
-        </div>
-      )} */}
-
-      {/* User Info — normal user */}
-{!isAdmin && (
-  <div className="p-3 border-t border-[#EEF1F6]">
-    <div className="flex items-center justify-between p-3 rounded-xl border border-[#EEF1F6] bg-white shadow-sm">
-
-      <div className="flex items-center gap-3 min-w-0">
-        <div className="w-10 h-10 rounded-full bg-[#EEF3FF] flex items-center justify-center flex-shrink-0">
-          <span className="text-[#2563FF] text-sm font-bold">
-            {user?.name?.charAt(0)?.toUpperCase() || 'U'}
-          </span>
-        </div>
-
-        <div className="min-w-0">
-          <p className="text-[13px] font-semibold text-[#111827] truncate">
-            {user?.name || 'User'}
-          </p>
-          <p className="text-[11px] text-[#98A2B3] truncate">
-            {user?.email || 'user@email.com'}
-          </p>
-        </div>
-      </div>
-
-      <button
-        onClick={handleLogout}
-        className="p-2 rounded-lg text-[#667085] hover:bg-red-50 hover:text-red-500 transition-all"
-        title="Logout"
+      <aside
+        dir="rtl"
+        className={`
+          fixed md:static top-0 right-0 h-full md:h-auto md:min-h-screen
+          w-[260px] md:w-[220px]
+          flex flex-col flex-shrink-0 z-50
+          transform transition-transform duration-300 ease-in-out
+          overflow-y-auto
+          ${isOpen ? 'translate-x-0' : 'translate-x-full'}
+          md:translate-x-0
+        `}
+        style={{ background: C.creamSoft, borderLeft: `1px solid rgba(36,28,20,0.08)` }}
       >
-        <svg
-          className="w-5 h-5"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={1.8}
-            d="M17 16l4-4m0 0l-4-4m4 4H9m4 5H7a2 2 0 01-2-2V7a2 2 0 012-2h6"
-          />
-        </svg>
-      </button>
 
-    </div>
-  </div>
-)}
+        {/* Logo + bouton fermer mobile */}
+        <div
+  className="h-16 px-5 flex items-center justify-between flex-shrink-0"
+  style={{ borderBottom: `1px solid rgba(36,28,20,0.08)` }}
+>
+          <Link href={isAdmin ? '/admin' : '/dashboard'} className="flex items-center gap-3 group">
+            <div
+              className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 overflow-hidden"
+              style={{ background: C.pine }}
+            >
+              <img
+                src="/gift-removebg.png"
+                alt="PickMyGift-logo"
+                width={32}
+                height={32}
+                style={{ objectFit: 'contain' }}
+              />
+            </div>
+            <div className="flex flex-col">
+              <span className="text-[18px] font-bold tracking-tight leading-none" style={{ color: C.ink }}>
+                مناسبتي
+              </span>
+              {isAdmin && (
+                <span className="font-arabic text-[11px] font-semibold tracking-[0.08em] mt-0.5" style={{ color: C.garnet }}>
+                  لوحة الإدارة
+                </span>
+              )}
+            </div>
+          </Link>
 
-      {/* Logout — admin */}
-      {isAdmin && (
-        <div className="px-3 py-4 border-t border-[#EEF1F6]">
           <button
-            onClick={handleLogout}
-            className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13.5px] font-medium text-[#667085] hover:bg-red-50 hover:text-red-500 transition-all w-full"
+            onClick={onClose}
+            className="md:hidden p-1"
+            style={{ color: C.muted }}
+            aria-label="Fermer le menu"
           >
-            <svg className="w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
             </svg>
-            Logout
           </button>
         </div>
-      )}
-    </aside>
+
+        {/* User Info — admin badge (cliquable vers /profile) */}
+        {isAdmin && (
+          <Link
+            href="/profile"
+            className="px-5 py-3 block transition-colors"
+            style={{ borderBottom: `1px solid rgba(36,28,20,0.08)`, background: 'rgba(122,30,41,0.06)' }}
+          >
+            <div className="flex items-center gap-2.5">
+              <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0" style={{ background: 'rgba(122,30,41,0.12)' }}>
+                <span className="text-xs font-bold" style={{ color: C.garnet }}>
+                  {user?.name?.charAt(0).toUpperCase()}
+                </span>
+              </div>
+              <div className="min-w-0">
+                <p className="text-[12px] font-semibold truncate" style={{ color: C.ink }}>{user?.name}</p>
+                <p className="font-arabic text-[11px] font-bold" style={{ color: C.garnet }}>مسؤول</p>
+              </div>
+            </div>
+          </Link>
+        )}
+
+        {/* Nav */}
+        <nav className="flex-1 px-3 py-4 space-y-0.5">
+          {items.map((item) => {
+            const isActive = pathname === item.href
+            return (
+              <Link
+                key={item.label}
+                href={item.href}
+                className="font-arabic flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[14px] font-medium transition-all duration-150"
+                style={{
+                  background: isActive ? (isAdmin ? 'rgba(122,30,41,0.08)' : 'rgba(122,30,41,0.08)') : 'transparent',
+                  color: isActive ? C.garnet : C.muted,
+                  fontWeight: isActive ? 700 : 500,
+                }}
+              >
+                <span style={{ color: isActive ? C.garnet : C.muted }}>
+                  {item.icon}
+                </span>
+                {item.label}
+              </Link>
+            )
+          })}
+        </nav>
+
+        {/* User Info — normal user (cliquable vers /profile) */}
+        {!isAdmin && (
+          <div className="p-3" style={{ borderTop: `1px solid rgba(36,28,20,0.08)` }}>
+            <Link
+              href="/profile"
+              className="flex items-center justify-between p-3 rounded-xl transition-colors"
+              style={{ border: `1px solid rgba(36,28,20,0.08)`, background: C.cream }}
+            >
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0" style={{ background: 'rgba(122,30,41,0.1)' }}>
+                  <span className="text-sm font-bold" style={{ color: C.garnet }}>
+                    {user?.name?.charAt(0)?.toUpperCase() || 'U'}
+                  </span>
+                </div>
+
+                <div className="min-w-0">
+                  <p className="text-[13px] font-semibold truncate" style={{ color: C.ink }}>
+                    {user?.name || 'المستخدم'}
+                  </p>
+                  <p className="text-[11px] truncate" style={{ color: C.muted }}>
+                    {user?.email || 'user@email.com'}
+                  </p>
+                </div>
+              </div>
+
+              <button
+                onClick={handleLogout}
+                className="p-2 rounded-lg transition-all flex-shrink-0"
+                style={{ color: C.muted }}
+                title="تسجيل الخروج"
+              >
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={1.8}
+                    d="M17 16l4-4m0 0l-4-4m4 4H9m4 5H7a2 2 0 01-2-2V7a2 2 0 012-2h6"
+                  />
+                </svg>
+              </button>
+            </Link>
+          </div>
+        )}
+
+        {/* Logout — admin */}
+        {isAdmin && (
+          <div className="px-3 py-4" style={{ borderTop: `1px solid rgba(36,28,20,0.08)` }}>
+            <button
+              onClick={handleLogout}
+              className="font-arabic flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[14px] font-medium transition-all w-full"
+              style={{ color: C.muted }}
+            >
+              <svg className="w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+              </svg>
+              تسجيل الخروج
+            </button>
+          </div>
+        )}
+      </aside>
+    </>
   )
 }

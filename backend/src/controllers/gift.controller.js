@@ -5,26 +5,6 @@ const StealthPlugin = require('puppeteer-extra-plugin-stealth')
 
 puppeteer.use(StealthPlugin())
 
-
-
-const cleanPrice = (price) => {
-  if (!price) return null
-
-  // Supprimer espaces, newlines, caractères invisibles
-  let cleaned = price.replace(/\s+/g, ' ').trim()
-
-  // Extraire le premier nombre valide (ex: "5094.000001" → "5094", "12\n." → "12")
-  const match = cleaned.match(/[\d\s]+[.,]?\d*/)?.[0]
-  if (!match) return cleaned
-
-  // Convertir en nombre propre
-  const num = parseFloat(match.replace(/\s/g, '').replace(',', '.'))
-  if (isNaN(num)) return cleaned
-
-  // Afficher sans décimales inutiles
-  return Math.round(num).toString()
-}
-
 const scrapeProduct = async (req, res) => {
   const { url } = req.body
 
@@ -32,7 +12,6 @@ const scrapeProduct = async (req, res) => {
     return res.status(400).json({ message: 'URL is required' })
   }
 
-  // Puppeteer en premier
   let browser
   try {
     browser = await puppeteer.launch({
@@ -53,18 +32,17 @@ const scrapeProduct = async (req, res) => {
       return {
         title: getMeta('og:title') || document.title,
         image: getMeta('og:image') || document.querySelector('img')?.src,
-        price: getMeta('product:price:amount') || document.querySelector('[class*="price"]')?.innerText?.trim()
+        price: getMeta('product:price:amount') || getMeta('og:price:amount')
       }
     })
 
     return res.json({
       title: data.title,
       image: data.image,
-    //   price: cleanPrice(data.price),
+      price: data.price,
       url
     })
   } catch (puppeteerError) {
-    // Fallback Microlink
     try {
       const { data } = await mql(url, {
         data: {
@@ -77,7 +55,7 @@ const scrapeProduct = async (req, res) => {
       return res.json({
         title: data.title || data.ogTitle,
         image: data.image?.url || data.ogImage,
-        // price: cleanPrice(data.price),
+        price: data.price || null,
         url
       })
     } catch (mlError) {
@@ -108,7 +86,7 @@ const addGift = async (req, res) => {
     }
 
     const gift = await prisma.gift.create({
-      data: { name, image, url, eventId }
+      data: { name, image, price, url, eventId }
     })
 
     res.status(201).json(gift)
@@ -137,6 +115,43 @@ const getEventGifts = async (req, res) => {
   }
 }
 
+const updateGift = async (req, res) => {
+  try {
+    const giftId = parseInt(req.params.giftId)
+    const { name, price, image } = req.body
+
+    if (!name) {
+      return res.status(400).json({ message: 'Gift name is required' })
+    }
+
+    const gift = await prisma.gift.findUnique({
+      where: { id: giftId },
+      include: { event: true }
+    })
+
+    if (!gift) {
+      return res.status(404).json({ message: 'Gift not found' })
+    }
+
+    if (gift.event.ownerId !== req.user.id) {
+      return res.status(403).json({ message: 'Not authorized' })
+    }
+
+    if (gift.status === 'reserved') {
+      return res.status(400).json({ message: 'Cannot edit a reserved gift' })
+    }
+
+    const updated = await prisma.gift.update({
+      where: { id: giftId },
+      data: { name, price, image }
+    })
+
+    res.json(updated)
+  } catch (error) {
+    res.status(500).json({ message: 'Server error', error: error.message })
+  }
+}
+
 const deleteGift = async (req, res) => {
   try {
     const gift = await prisma.gift.findUnique({
@@ -160,4 +175,4 @@ const deleteGift = async (req, res) => {
   }
 }
 
-module.exports = { scrapeProduct, addGift, getEventGifts, deleteGift }
+module.exports = { scrapeProduct, addGift, getEventGifts, updateGift, deleteGift }

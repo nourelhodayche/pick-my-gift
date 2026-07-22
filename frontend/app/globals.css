@@ -29,3 +29,6 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+
+.font-display { font-family: var(--font-playfair), serif; }
+.font-arabic { font-family: var(--font-arabic), serif; }

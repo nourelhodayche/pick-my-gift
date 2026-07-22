@@ -8,16 +8,31 @@ datasource db {
 }
 
 model User {
-  id           Int           @id @default(autoincrement())
-  name         String
-  email        String        @unique
-  password     String
-  role         String        @default("user")
-  createdAt    DateTime      @default(now())
-  events       Event[]
-  reservations Reservation[]
+  id              Int             @id @default(autoincrement())
+  name            String
+  email           String          @unique
+  phone           String?         @unique
+  dateOfBirth     DateTime?
+  password        String?
+  role            String          @default("user")
+  emailVerified   Boolean         @default(false)
+  createdAt       DateTime        @default(now())
+  events          Event[]
+  reservations    Reservation[]
   attendingEvents EventAttendee[]
-  notifications Notification[]
+  notifications   Notification[]
+}
+
+model OtpCode {
+  id          Int      @id @default(autoincrement())
+  email       String
+  code        String
+  name        String
+  phone       String
+  dateOfBirth DateTime  // ← remplace age
+  password    String
+  expiresAt   DateTime
+  createdAt   DateTime @default(now())
 }
 
 model Event {
@@ -29,6 +44,8 @@ model Event {
   eventType   String?
   guestCount  Int?
   coverImage  String?
+  coverImagePublicId  String? 
+  shareMessage String? 
   ownerId     Int
   createdAt   DateTime       @default(now())
   owner       User           @relation(fields: [ownerId], references: [id], onDelete: Cascade)
