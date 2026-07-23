@@ -11,12 +11,12 @@ export default function LoginFormFields({ onSuccess, onSwitchToRegister }) {
   } = useLoginForm({ onSuccess })
 
   return (
-    <div className="w-full">
+    <div dir="rtl" className="w-full">
       <GoogleButton onClick={handleGoogleLogin} />
 
       <div className="flex items-center gap-3 mb-5">
         <div className="flex-1 h-px bg-[#C79A49]/30" />
-        <span className="text-[11px] text-[#6E6152] font-medium tracking-[0.08em] uppercase">or continue with email</span>
+        <span className="text-[11px] text-[#6E6152] font-medium tracking-[0.08em]">أو تابع عبر البريد الإلكتروني</span>
         <div className="flex-1 h-px bg-[#C79A49]/30" />
       </div>
 
@@ -28,9 +28,9 @@ export default function LoginFormFields({ onSuccess, onSwitchToRegister }) {
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="block text-sm font-medium text-[#241C14] mb-1.5">Email Address</label>
+          <label className="block text-sm font-medium text-[#241C14] mb-1.5">البريد الإلكتروني</label>
           <div className="relative">
-            <span className="absolute left-3.5 top-1/2 -translate-y-1/2">
+            <span className="absolute right-3.5 top-1/2 -translate-y-1/2">
               <svg className="w-4 h-4 text-[#6E6152]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
               </svg>
@@ -42,18 +42,18 @@ export default function LoginFormFields({ onSuccess, onSwitchToRegister }) {
               onChange={handleChange}
               placeholder="alex@example.com"
               required
-              className="w-full pl-10 pr-4 py-2.5 border border-[#C79A49]/40 rounded-xl text-sm text-[#241C14] placeholder-[#6E6152]/60 bg-white focus:outline-none focus:ring-2 focus:ring-[#7A1E29]/20 focus:border-[#7A1E29] transition-all"
+              className="w-full pr-10 pl-4 py-2.5 border border-[#C79A49]/40 rounded-xl text-sm text-[#241C14] placeholder-[#6E6152]/60 bg-white focus:outline-none focus:ring-2 focus:ring-[#7A1E29]/20 focus:border-[#7A1E29] transition-all text-right"
             />
           </div>
         </div>
 
         <div>
           <div className="flex justify-between items-center mb-1.5">
-            <label className="block text-sm font-medium text-[#241C14]">Password</label>
-            <span className="text-sm text-[#7A1E29] cursor-pointer hover:text-[#440D14] font-medium">Forgot password?</span>
+            <label className="block text-sm font-medium text-[#241C14]">كلمة المرور</label>
+                        <span className="text-sm text-[#7A1E29] cursor-pointer hover:text-[#440D14] font-medium">هل نسيت كلمة المرور؟</span>
           </div>
           <div className="relative">
-            <span className="absolute left-3.5 top-1/2 -translate-y-1/2">
+            <span className="absolute right-3.5 top-1/2 -translate-y-1/2">
               <svg className="w-4 h-4 text-[#6E6152]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
               </svg>
@@ -65,12 +65,12 @@ export default function LoginFormFields({ onSuccess, onSwitchToRegister }) {
               onChange={handleChange}
               placeholder="••••••••"
               required
-              className="w-full pl-10 pr-12 py-2.5 border border-[#C79A49]/40 rounded-xl text-sm text-[#241C14] placeholder-[#6E6152]/60 bg-white focus:outline-none focus:ring-2 focus:ring-[#7A1E29]/20 focus:border-[#7A1E29] transition-all"
+              className="w-full pr-10 pl-12 py-2.5 border border-[#C79A49]/40 rounded-xl text-sm text-[#241C14] placeholder-[#6E6152]/60 bg-white focus:outline-none focus:ring-2 focus:ring-[#7A1E29]/20 focus:border-[#7A1E29] transition-all text-right"
             />
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#6E6152] hover:text-[#241C14] transition-colors"
+              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6E6152] hover:text-[#241C14] transition-colors"
             >
               {showPassword ? (
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -97,21 +97,21 @@ export default function LoginFormFields({ onSuccess, onSwitchToRegister }) {
                 <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/>
                 <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"/>
               </svg>
-              Signing in...
+              جارٍ تسجيل الدخول...
             </span>
-          ) : 'Sign In'}
+          ) : 'تسجيل الدخول'}
         </button>
       </form>
 
       <p className="text-center text-sm text-[#6E6152] mt-6">
-        Don&#39;t have an account?{' '}
+        ليس لديك حساب؟{' '}
         {onSwitchToRegister ? (
           <button onClick={onSwitchToRegister} className="text-[#7A1E29] font-semibold hover:text-[#440D14] transition-colors">
-            Create an account
+            إنشاء حساب جديد
           </button>
         ) : (
           <Link href="/register" className="text-[#7A1E29] font-semibold hover:text-[#440D14] transition-colors">
-            Create an account
+            إنشاء حساب جديد
           </Link>
         )}
       </p>

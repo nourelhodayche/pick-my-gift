@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
+import Link from 'next/link'
 import api from '@/lib/api'
 import { getUser, isAuthenticated } from '@/lib/auth'
 import { usePageTitle } from '@/components/layout/PageTitleContext'
@@ -14,6 +15,7 @@ export default function AdminUsersPage() {
   const [users, setUsers] = useState([])
   const [loading, setLoading] = useState(true)
   const [deletingId, setDeletingId] = useState(null)
+  const [changingRoleId, setChangingRoleId] = useState(null)
 
   useEffect(() => {
     if (!isAuthenticated() || user?.role !== 'admin') {
@@ -43,6 +45,20 @@ export default function AdminUsersPage() {
       alert(err.response?.data?.message || 'Could not delete user')
     } finally {
       setDeletingId(null)
+    }
+  }
+
+  const handleRoleToggle = async (id, currentRole) => {
+    const newRole = currentRole === 'admin' ? 'user' : 'admin'
+    if (!confirm(`Change this user's role to "${newRole}"?`)) return
+    setChangingRoleId(id)
+    try {
+      const res = await api.patch(`/api/admin/users/${id}/role`, { role: newRole })
+      setUsers((prev) => prev.map((u) => (u.id === id ? { ...u, role: res.data.role } : u)))
+    } catch (err) {
+      alert(err.response?.data?.message || 'Could not change role')
+    } finally {
+      setChangingRoleId(null)
     }
   }
 
@@ -89,6 +105,7 @@ export default function AdminUsersPage() {
                 ))
               : users.map((u) => {
                   const role = roleStyle(u.role)
+                  const isSelf = u.id === user?.id
                   return (
                     <tr
                       key={u.id}
@@ -97,7 +114,7 @@ export default function AdminUsersPage() {
                       onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
                     >
                       <td className="px-6 py-4">
-                        <div className="flex items-center gap-3">
+                        <Link href={`/admin/users/${u.id}`} className="flex items-center gap-3 hover:opacity-70 transition-opacity">
                           <div
                             className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0"
                             style={{ background: role.bg, color: role.color }}
@@ -105,7 +122,7 @@ export default function AdminUsersPage() {
                             {u.name?.charAt(0).toUpperCase()}
                           </div>
                           <span className="text-sm font-semibold" style={{ color: C.ink }}>{u.name}</span>
-                        </div>
+                        </Link>
                       </td>
                       <td className="px-6 py-4 text-sm" style={{ color: C.muted }}>{u.email}</td>
                       <td className="px-6 py-4">
@@ -122,17 +139,31 @@ export default function AdminUsersPage() {
                         {new Date(u.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
                       </td>
                       <td className="px-6 py-4">
-                        {u.role !== 'admin' && (
-                          <button
-                            onClick={() => handleDelete(u.id)}
-                            disabled={deletingId === u.id}
-                            className="text-xs px-3 py-1.5 rounded-lg transition-colors disabled:opacity-50"
-                            style={{ color: '#DC2626' }}
-                            onMouseEnter={(e) => (e.currentTarget.style.background = 'rgba(220,38,38,0.08)')}
-                            onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
-                          >
-                            {deletingId === u.id ? 'Deleting...' : 'Delete'}
-                          </button>
+                        {!isSelf && (
+                          <div className="flex items-center justify-end gap-1">
+                            <button
+                              onClick={() => handleRoleToggle(u.id, u.role)}
+                              disabled={changingRoleId === u.id}
+                              className="text-xs px-3 py-1.5 rounded-lg transition-colors disabled:opacity-50"
+                              style={{ color: '#8A6416' }}
+                              onMouseEnter={(e) => (e.currentTarget.style.background = 'rgba(180,131,42,0.1)')}
+                              onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
+                            >
+                              {changingRoleId === u.id
+                                ? '...'
+                                : u.role === 'admin' ? 'Remove admin' : 'Make admin'}
+                            </button>
+                            <button
+                              onClick={() => handleDelete(u.id)}
+                              disabled={deletingId === u.id}
+                              className="text-xs px-3 py-1.5 rounded-lg transition-colors disabled:opacity-50"
+                              style={{ color: '#DC2626' }}
+                              onMouseEnter={(e) => (e.currentTarget.style.background = 'rgba(220,38,38,0.08)')}
+                              onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
+                            >
+                              {deletingId === u.id ? 'Deleting...' : 'Delete'}
+                            </button>
+                          </div>
                         )}
                       </td>
                     </tr>

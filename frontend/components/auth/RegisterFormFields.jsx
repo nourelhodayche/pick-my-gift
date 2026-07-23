@@ -13,9 +13,9 @@ export default function RegisterFormFields({ onSuccess, onSwitchToLogin }) {
 
   if (step === 'otp') {
     return (
-      <div className="w-full">
+      <div dir="rtl" className="w-full">
         <p className="text-sm text-[#6E6152] mb-5">
-          We sent a 6-digit code to <strong className="text-[#241C14]">{form.email}</strong>
+          أرسلنا رمزًا مكونًا من 6 أرقام إلى <strong className="text-[#241C14]">{form.email}</strong>
         </p>
 
         {error && (
@@ -45,9 +45,9 @@ export default function RegisterFormFields({ onSuccess, onSwitchToLogin }) {
                   <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/>
                   <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"/>
                 </svg>
-                Verifying...
+                جارٍ التحقق...
               </>
-            ) : 'Confirm'}
+            ) : 'تأكيد'}
           </button>
         </form>
 
@@ -59,19 +59,19 @@ export default function RegisterFormFields({ onSuccess, onSwitchToLogin }) {
             resendCooldown > 0 || loading ? 'text-[#6E6152] cursor-default' : 'text-[#7A1E29] hover:text-[#440D14]'
           }`}
         >
-          {resendCooldown > 0 ? `Resend code in ${resendCooldown}s` : 'Resend code'}
+          {resendCooldown > 0 ? `إعادة إرسال الرمز بعد ${resendCooldown} ثانية` : 'إعادة إرسال الرمز'}
         </button>
       </div>
     )
   }
 
   return (
-    <div className="w-full">
+    <div dir="rtl" className="w-full">
       <GoogleButton onClick={handleGoogleRegister} />
 
       <div className="flex items-center gap-3 mb-5">
         <div className="flex-1 h-px bg-[#C79A49]/30" />
-        <span className="text-[11px] text-[#6E6152] font-medium tracking-[0.08em] uppercase">or continue with email</span>
+        <span className="text-[11px] text-[#6E6152] font-medium tracking-[0.08em]">أو تابع عبر البريد الإلكتروني</span>
         <div className="flex-1 h-px bg-[#C79A49]/30" />
       </div>
 
@@ -83,20 +83,20 @@ export default function RegisterFormFields({ onSuccess, onSwitchToLogin }) {
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="block text-sm font-medium text-[#241C14] mb-1.5">Full Name</label>
+          <label className="block text-sm font-medium text-[#241C14] mb-1.5">الاسم الكامل</label>
           <input
             type="text"
             name="name"
             value={form.name}
             onChange={handleChange}
-            placeholder="Enter your full name"
+            placeholder="أدخل اسمك الكامل"
             required
-            className="w-full px-4 py-2.5 border border-[#C79A49]/40 rounded-xl text-sm text-[#241C14] placeholder-[#6E6152]/60 bg-white focus:outline-none focus:ring-2 focus:ring-[#7A1E29]/20 focus:border-[#7A1E29] transition-all"
+            className="w-full px-4 py-2.5 border border-[#C79A49]/40 rounded-xl text-sm text-[#241C14] placeholder-[#6E6152]/60 bg-white focus:outline-none focus:ring-2 focus:ring-[#7A1E29]/20 focus:border-[#7A1E29] transition-all text-right"
           />
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-[#241C14] mb-1.5">Email Address</label>
+          <label className="block text-sm font-medium text-[#241C14] mb-1.5">البريد الإلكتروني</label>
           <input
             type="email"
             name="email"
@@ -104,12 +104,12 @@ export default function RegisterFormFields({ onSuccess, onSwitchToLogin }) {
             onChange={handleChange}
             placeholder="name@example.com"
             required
-            className="w-full px-4 py-2.5 border border-[#C79A49]/40 rounded-xl text-sm text-[#241C14] placeholder-[#6E6152]/60 bg-white focus:outline-none focus:ring-2 focus:ring-[#7A1E29]/20 focus:border-[#7A1E29] transition-all"
+            className="w-full px-4 py-2.5 border border-[#C79A49]/40 rounded-xl text-sm text-[#241C14] placeholder-[#6E6152]/60 bg-white focus:outline-none focus:ring-2 focus:ring-[#7A1E29]/20 focus:border-[#7A1E29] transition-all text-right"
           />
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-[#241C14] mb-1.5">Phone Number</label>
+          <label className="block text-sm font-medium text-[#241C14] mb-1.5">رقم الهاتف</label>
           <input
             type="tel"
             name="phone"
@@ -117,13 +117,13 @@ export default function RegisterFormFields({ onSuccess, onSwitchToLogin }) {
             onChange={handleChange}
             placeholder="+212 6XX XXX XXX"
             required
-            className="w-full px-4 py-2.5 border border-[#C79A49]/40 rounded-xl text-sm text-[#241C14] placeholder-[#6E6152]/60 bg-white focus:outline-none focus:ring-2 focus:ring-[#7A1E29]/20 focus:border-[#7A1E29] transition-all"
+            className="w-full px-4 py-2.5 border border-[#C79A49]/40 rounded-xl text-sm text-[#241C14] placeholder-[#6E6152]/60 bg-white focus:outline-none focus:ring-2 focus:ring-[#7A1E29]/20 focus:border-[#7A1E29] transition-all text-right"
           />
         </div>
 
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="block text-sm font-medium text-[#241C14] mb-1.5">Password</label>
+            <label className="block text-sm font-medium text-[#241C14] mb-1.5">كلمة المرور</label>
             <div className="relative">
               <input
                 type={showPassword ? 'text' : 'password'}
@@ -132,12 +132,12 @@ export default function RegisterFormFields({ onSuccess, onSwitchToLogin }) {
                 onChange={handleChange}
                 placeholder="••••••••"
                 required
-                className="w-full px-4 py-2.5 border border-[#C79A49]/40 rounded-xl text-sm text-[#241C14] placeholder-[#6E6152]/60 bg-white focus:outline-none focus:ring-2 focus:ring-[#7A1E29]/20 focus:border-[#7A1E29] transition-all pr-10"
+                className="w-full px-4 py-2.5 border border-[#C79A49]/40 rounded-xl text-sm text-[#241C14] placeholder-[#6E6152]/60 bg-white focus:outline-none focus:ring-2 focus:ring-[#7A1E29]/20 focus:border-[#7A1E29] transition-all pl-10 text-right"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6E6152] hover:text-[#241C14]"
+                className="absolute left-3 top-1/2 -translate-y-1/2 text-[#6E6152] hover:text-[#241C14]"
               >
                 {showPassword ? (
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -153,7 +153,7 @@ export default function RegisterFormFields({ onSuccess, onSwitchToLogin }) {
             </div>
           </div>
           <div>
-            <label className="block text-sm font-medium text-[#241C14] mb-1.5">Confirm Password</label>
+            <label className="block text-sm font-medium text-[#241C14] mb-1.5">تأكيد كلمة المرور</label>
             <input
               type="password"
               name="confirmPassword"
@@ -161,13 +161,13 @@ export default function RegisterFormFields({ onSuccess, onSwitchToLogin }) {
               onChange={handleChange}
               placeholder="••••••••"
               required
-              className="w-full px-4 py-2.5 border border-[#C79A49]/40 rounded-xl text-sm text-[#241C14] placeholder-[#6E6152]/60 bg-white focus:outline-none focus:ring-2 focus:ring-[#7A1E29]/20 focus:border-[#7A1E29] transition-all"
+              className="w-full px-4 py-2.5 border border-[#C79A49]/40 rounded-xl text-sm text-[#241C14] placeholder-[#6E6152]/60 bg-white focus:outline-none focus:ring-2 focus:ring-[#7A1E29]/20 focus:border-[#7A1E29] transition-all text-right"
             />
           </div>
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-[#241C14] mb-1.5">Date of Birth</label>
+          <label className="block text-sm font-medium text-[#241C14] mb-1.5">تاريخ الميلاد</label>
           <input
             type="date"
             name="dateOfBirth"
@@ -175,7 +175,7 @@ export default function RegisterFormFields({ onSuccess, onSwitchToLogin }) {
             onChange={handleChange}
             max={maxDob}
             required
-            className="w-full px-4 py-2.5 border border-[#C79A49]/40 rounded-xl text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#7A1E29]/20 focus:border-[#7A1E29] transition-all"
+            className="w-full px-4 py-2.5 border border-[#C79A49]/40 rounded-xl text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#7A1E29]/20 focus:border-[#7A1E29] transition-all text-right"
             style={{ color: form.dateOfBirth ? '#241C14' : '#6E6152' }}
           />
         </div>
@@ -189,10 +189,10 @@ export default function RegisterFormFields({ onSuccess, onSwitchToLogin }) {
             className="w-4 h-4 rounded border-[#C79A49]/50 text-[#7A1E29] focus:ring-[#7A1E29] mt-0.5"
           />
           <label htmlFor="agree" className="text-sm text-[#6E6152] leading-relaxed">
-            I agree to the{' '}
-            <span className="text-[#7A1E29] cursor-pointer hover:underline font-medium">Terms of Service</span>
-            {' '}and{' '}
-            <span className="text-[#7A1E29] cursor-pointer hover:underline font-medium">Privacy Policy</span>.
+            أوافق على{' '}
+            <span className="text-[#7A1E29] cursor-pointer hover:underline font-medium">شروط الخدمة</span>
+            {' '}و{' '}
+            <span className="text-[#7A1E29] cursor-pointer hover:underline font-medium">سياسة الخصوصية</span>.
           </label>
         </div>
 
@@ -207,18 +207,18 @@ export default function RegisterFormFields({ onSuccess, onSwitchToLogin }) {
                 <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/>
                 <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"/>
               </svg>
-              Sending code...
+              جارٍ إرسال الرمز...
             </>
-          ) : 'Create Account →'}
+          ) : '← إنشاء حساب'}
         </button>
       </form>
 
       <p className="text-center text-sm text-[#6E6152] mt-5">
-        Already have an account?{' '}
+        هل لديك حساب بالفعل؟{' '}
         {onSwitchToLogin ? (
-          <button onClick={onSwitchToLogin} className="text-[#7A1E29] font-semibold hover:text-[#440D14] transition-colors">Log in</button>
+          <button onClick={onSwitchToLogin} className="text-[#7A1E29] font-semibold hover:text-[#440D14] transition-colors">تسجيل الدخول</button>
         ) : (
-          <Link href="/login" className="text-[#7A1E29] font-semibold hover:text-[#440D14] transition-colors">Log in</Link>
+          <Link href="/login" className="text-[#7A1E29] font-semibold hover:text-[#440D14] transition-colors">تسجيل الدخول</Link>
         )}
       </p>
     </div>

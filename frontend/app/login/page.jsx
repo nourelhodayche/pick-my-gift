@@ -26,7 +26,7 @@ export default function LoginPage() {
           <div className="px-5 pt-6 pb-5 border-b border-[#C79A49]/30">
             <Link href="/" className="flex items-center gap-3 group">
               <div className="w-10 h-10 rounded-xl bg-[#E4C77E]/30 flex items-center justify-center flex-shrink-0 overflow-hidden">
-                <img src="/gift-removebg.png" alt="PickMyGift-logo" width={32} height={32} style={{ objectFit: 'contain' }} />
+                <img src="/monassabti.png" alt="PickMyGift-logo" width={32} height={32} style={{ objectFit: 'contain' }} />
               </div>
               <span className="text-[20px] font-bold text-[#241C14] tracking-tight leading-none">PickMyGift</span>
             </Link>

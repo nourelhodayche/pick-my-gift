@@ -10,7 +10,7 @@ export default function RegisterPage() {
         <div className="flex bg-[#FBF7ED] rounded-3xl overflow-hidden shadow-sm border border-[#C79A49]/30">
           <div className="hidden lg:flex lg:w-[45%] flex-col justify-between p-10 bg-gradient-to-br from-[#16332A] to-[#20493B]">
             <Link href="/" className="flex items-center gap-3 group">
-              <img src="/gift-removebg.png" alt="PickMyGift-logo" width={32} height={32} style={{ objectFit: 'contain' }} />
+              <img src="/monassabti.png" alt="PickMyGift-logo" width={32} height={32} style={{ objectFit: 'contain' }} />
               <span className="text-[20px] font-bold text-[#FBF7ED] tracking-tight leading-none">PickMyGift</span>
             </Link>
             <div>

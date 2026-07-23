@@ -397,18 +397,14 @@ className={`${playfair.variable} ${amiri.variable} ${tajawal.variable}`}      st
   }}
   className="px-5 md:px-12 h-16 flex items-center justify-between"
 >
-  {/* Logo — droite en RTL */}
-  <Link href="/" className="flex items-center gap-2.5 group flex-shrink-0">
-    
-      <img src="/logo.png" alt="مناسبتي" width={26} height={26} style={{ objectFit: 'contain' }} />
-    
-    <span
-      className="text-[17px] md:text-[18px] font-bold tracking-tight leading-none transition-colors duration-300"
-      style={{ color: scrolled ? C.ink : '#FBF7ED' }}
-    >
-      مناسبتي
-    </span>
-  </Link>
+{/* Logo — droite en RTL */}
+<Link href="/" className="flex items-center gap-2.5 group flex-shrink-0">
+  <img 
+    src="/monassabti.png" 
+    alt="مناسبتي" 
+    className="w-10 h-10 md:w-30 md:h-30 object-contain"
+  />
+</Link>
 
   {/* Liens — centre, visibles uniquement sur desktop */}
   <div className="hidden md:flex items-center gap-8">
@@ -482,7 +478,7 @@ className={`${playfair.variable} ${amiri.variable} ${tajawal.variable}`}      st
       <div className="flex items-center justify-between mb-10">
         <Link href="/" className="flex items-center gap-2.5" onClick={() => setMenuOpen(false)}>
           <div className="w-9 h-9 rounded-xl flex items-center justify-center overflow-hidden" style={{ background: C.pine }}>
-            <img src="/gift-removebg.png" alt="مناسبتي" width={22} height={22} style={{ objectFit: 'contain' }} />
+            <img src="/monassabti.png" alt="مناسبتي" width={22} height={22} style={{ objectFit: 'contain' }} />
           </div>
           <span className="text-[16px] font-bold" style={{ color: C.ink }}>مناسبتي</span>
         </Link>
@@ -951,38 +947,60 @@ className={`${playfair.variable} ${amiri.variable} ${tajawal.variable}`}      st
 <footer className="px-5 md:px-12 pt-16 pb-8" dir="rtl">
   <div className="max-w-[1200px] mx-auto">
     <div className="grid grid-cols-3 md:grid-cols-5 gap-6 md:gap-10 mb-12">
-      <div className="col-span-3 md:col-span-2">
-        <div className="flex items-center gap-2 mb-4">
-          <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: C.garnet }}>
-            <span style={{ color: '#fff', fontWeight: 800, fontSize: 13 }}>PG</span>
-          </div>
-          <span className="font-tajawal text-[15px]" style={{ color: C.ink }}>مناسبتي</span>
-        </div>
-        <p className="text-[13px] leading-relaxed max-w-[240px]" style={{ color: C.muted }}>
-          قوائم هدايا مصممة خصيصًا للعائلات المغربية — بسيطة، أنيقة، وبلا تكرار.
-        </p>
-      </div>
+      
+      {/* Colonne logo + description */}
+<div className="col-span-3 md:col-span-2">
+  <Link href="/" className="flex items-center gap-2.5 group flex-shrink-0 mb-1">
+    <img 
+      src="/monassabti.png" 
+      alt="مناسبتي" 
+      className="w-10 h-10 md:w-24 md:h-24 object-contain"
+    />
+  </Link>
+  <p className="text-[13px] leading-relaxed max-w-[240px]" style={{ color: C.muted }}>
+    قوائم هدايا مصممة خصيصًا للعائلات المغربية — بسيطة، أنيقة، وبلا تكرار.
+  </p>
+</div>
+
+      {/* Colonnes de liens */}
       {[
         { title: 'المنتج', links: ['المناسبات', 'كيف يعمل'] },
         { title: 'الشركة', links: ['من نحن', 'تواصل معنا'] },
         { title: 'قانوني', links: ['الخصوصية', 'الشروط والأحكام'] },
       ].map((col) => (
         <div key={col.title}>
-          <p className="text-[12px] md:text-[12.5px] font-semibold mb-3 md:mb-3.5" style={{ color: C.garnet }}>{col.title}</p>
+          <p 
+            className="text-[12px] md:text-[12.5px] font-semibold mb-3 md:mb-3.5" 
+            style={{ color: C.garnet }}
+          >
+            {col.title}
+          </p>
           {col.links.map((l) => (
             <p key={l} className="mb-2 md:mb-2.5">
-              <a href="#" className="text-[12px] md:text-[12.5px] transition-colors hover:opacity-70" style={{ color: C.muted }}>{l}</a>
+              <a 
+                href="#" 
+                className="text-[12px] md:text-[12.5px] transition-colors hover:opacity-70" 
+                style={{ color: C.muted }}
+              >
+                {l}
+              </a>
             </p>
           ))}
         </div>
       ))}
     </div>
+
+    {/* Bas de page */}
     <div
       className="flex flex-col md:flex-row gap-2 justify-between items-center pt-6"
       style={{ borderTop: `1px solid rgba(122,30,41,0.15)` }}
     >
-      <p className="text-[12.5px] text-center md:text-right" style={{ color: C.muted }}>© 2026 مناسبتي. جميع الحقوق محفوظة.</p>
-      <p className="font-arabic text-[13px]" style={{ color: C.garnet }}>صُنع بحب في المغرب 🇲🇦</p>
+      <p className="text-[12.5px] text-center md:text-right" style={{ color: C.muted }}>
+        © 2026 مناسبتي. جميع الحقوق محفوظة.
+      </p>
+      <p className="font-arabic text-[13px]" style={{ color: C.garnet }}>
+        صُنع بحب في المغرب 🇲🇦
+      </p>
     </div>
   </div>
 </footer>

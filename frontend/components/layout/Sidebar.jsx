@@ -169,7 +169,7 @@ export default function Sidebar({ isOpen, onClose }) {
               style={{ background: C.pine }}
             >
               <img
-                src="/gift-removebg.png"
+                src="/monassabti.png"
                 alt="PickMyGift-logo"
                 width={32}
                 height={32}

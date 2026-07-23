@@ -38,7 +38,7 @@ export default function AuthSheet({ mode, onClose, eventContext }) {
   if (!mode || !mounted) return null
 
   return createPortal(
-    <div className="fixed inset-0 z-50 flex items-end lg:items-center lg:justify-center">
+    <div dir="rtl" className="fixed inset-0 z-50 flex items-end lg:items-center lg:justify-center">
       {/* Overlay */}
       <div
         onClick={handleClose}
@@ -63,8 +63,8 @@ export default function AuthSheet({ mode, onClose, eventContext }) {
         {/* Bouton fermer — desktop uniquement (mobile: swipe/tap overlay) */}
         <button
           onClick={handleClose}
-          className="hidden lg:flex absolute top-5 right-5 w-8 h-8 items-center justify-center rounded-full text-[#6E6152] hover:bg-[#F7F1E4] hover:text-[#241C14] transition-colors"
-          aria-label="Fermer"
+          className="hidden lg:flex absolute top-5 left-5 w-8 h-8 items-center justify-center rounded-full text-[#6E6152] hover:bg-[#F7F1E4] hover:text-[#241C14] transition-colors"
+          aria-label="إغلاق"
         >
           ✕
         </button>
@@ -77,10 +77,10 @@ export default function AuthSheet({ mode, onClose, eventContext }) {
         )}
 
         <h1 className="text-2xl font-bold text-[#241C14] mb-1">
-          {mode === 'login' ? ' مرحبًا بعودتك' : 'أنشئ حسابًا'}
+          {mode === 'login' ? 'مرحبًا بعودتك' : 'أنشئ حسابًا'}
         </h1>
         <p className="text-[#6E6152] text-sm mb-6">
-          {mode === 'login' ? ' سجّل الدخول للمتابعة' : 'ابدأ بتنظيم مناسبتك القادمة خلال دقائق.'}
+          {mode === 'login' ? 'سجّل الدخول للمتابعة' : 'ابدأ بتنظيم مناسبتك القادمة خلال دقائق.'}
         </p>
 
         {mode === 'login' ? (

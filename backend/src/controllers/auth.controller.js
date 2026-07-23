@@ -195,4 +195,71 @@ const verifyOtp = async (req, res) => {
   }
 }
 
-module.exports = { register, login, getMe, updateProfile, sendOtp, verifyOtp }
+const forgotPasswordSend = async (req, res) => {
+  const { email } = req.body
+ 
+  if (!email || !email.includes('@')) {
+    return res.status(400).json({ error: 'Invalid email' })
+  }
+ 
+  try {
+    const user = await prisma.user.findUnique({ where: { email } })
+ 
+    // On renvoie toujours le même message (existant ou non) pour éviter
+    // de révéler quels emails sont enregistrés (bonne pratique sécurité)
+    if (user && user.password) {
+      const code = crypto.randomInt(100000, 999999).toString()
+      const expiresAt = new Date(Date.now() + 10 * 60 * 1000) // 10 minutes
+ 
+      await prisma.passwordResetCode.deleteMany({ where: { email } })
+      await prisma.passwordResetCode.create({
+        data: { email, code, expiresAt }
+      })
+ 
+      await sendOtpEmail(email, code)
+    }
+ 
+    return res.status(200).json({ message: 'If an account exists, a code has been sent' })
+  } catch (error) {
+    console.error('forgotPasswordSend error:', error)
+    return res.status(500).json({ error: 'Something went wrong, please try again' })
+  }
+}
+ 
+// Étape 2 : vérifie le code + met à jour le mot de passe
+const forgotPasswordReset = async (req, res) => {
+  const { email, code, newPassword } = req.body
+ 
+  if (!email || !code) {
+    return res.status(400).json({ error: 'Email and code are required' })
+  }
+  if (!newPassword || newPassword.length < 8) {
+    return res.status(400).json({ error: 'Password must be at least 8 characters' })
+  }
+ 
+  try {
+    const record = await prisma.passwordResetCode.findFirst({ where: { email, code } })
+    if (!record) {
+      return res.status(400).json({ error: 'Invalid code' })
+    }
+    if (record.expiresAt < new Date()) {
+      await prisma.passwordResetCode.delete({ where: { id: record.id } })
+      return res.status(400).json({ error: 'Code expired, please request a new one' })
+    }
+ 
+    const hashedPassword = await bcrypt.hash(newPassword, 10)
+    await prisma.user.update({
+      where: { email },
+      data: { password: hashedPassword }
+    })
+ 
+    await prisma.passwordResetCode.delete({ where: { id: record.id } })
+ 
+    return res.status(200).json({ message: 'Password reset successful' })
+  } catch (error) {
+    console.error('forgotPasswordReset error:', error)
+    return res.status(500).json({ error: 'Something went wrong, please try again' })
+  }
+}
+
+module.exports = { register, login, getMe, updateProfile, sendOtp, verifyOtp , forgotPasswordSend, forgotPasswordReset}
